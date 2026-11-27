@@ -314,9 +314,9 @@ details.listview .lv{padding:0 16px 16px;display:grid;grid-template-columns:repe
 .notfound p{margin:12px auto 24px;max-width:50ch;font-size:18px}
 
 /* Prototype tools */
-.proto{position:fixed;left:16px;bottom:16px;z-index:90;font-size:14px}
+.proto{position:fixed;right:16px;bottom:16px;z-index:90;font-size:14px}
 .proto>button{background:#0b1a2b;color:#fff;border:0;border-radius:22px;padding:0 16px;height:44px;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;align-items:center;gap:8px}
-.proto__panel{position:absolute;left:0;bottom:54px;width:300px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;gap:8px}
+.proto__panel{position:absolute;right:0;bottom:54px;width:300px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;gap:8px}
 .proto__panel[hidden]{display:none}
 .proto__panel h2{font-size:14px}
 .proto__panel p{font-size:12px;color:var(--muted)}
