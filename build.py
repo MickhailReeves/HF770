@@ -18,6 +18,14 @@ def page(fn,title,desc,body,data_page,skel='detail',eco='shuttle:Shuttle or tran
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s | Bentley Transportation</title>
 <meta name="description" content="%s">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bentley Transportation">
+<meta property="og:title" content="%s | Bentley Transportation">
+<meta property="og:description" content="%s">
+<meta property="og:image" content="https://hf770prototype.netlify.app/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -43,7 +51,7 @@ def page(fn,title,desc,body,data_page,skel='detail',eco='shuttle:Shuttle or tran
 <script src="assets/js/pages.js"></script>
 </body>
 </html>
-'''%(title,desc,data_page,skel,eco,nav_attr,body)
+'''%(title,desc,title,desc,data_page,skel,eco,nav_attr,body)
     open(os.path.join(ROOT,fn),'w').write(html)
 
 def phead(eyebrow,h1,lead,badge=None,back=True):
