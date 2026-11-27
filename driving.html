@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driving and parking | Bentley Transportation</title>
+<meta name="description" content="Parking lots, permit costs, EV charging, carpool spots and driving directions to Bentley University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="driving" data-skel="detail" data-eco="drive,carpool,ev">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="chrome-top"></div>
+<main id="main" tabindex="-1">
+<div id="skeleton"></div>
+<div id="content">
+<section class="phead"><div class="wrap phead__in"><div><a class="back" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5L2.5 8 7 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to Transportation</a><p class="eyebrow">Bentley University &middot; Driving &amp; parking</p><h1>Driving &amp; parking</h1><p class="lead">Find the right lot, see permit costs, and get directions to 175 Forest Street.</p></div><span class="badge" data-badge="car" data-size="56"></span></div></section>
+<div class="wrap"><dl class="tiles"><div class="tile"><dt>Visitor parking</dt><dd>Lot 2</dd></div><div class="tile"><dt>Resident permit</dt><dd>$175 / year</dd></div><div class="tile"><dt>Undergrad commuter</dt><dd>$100 / year</dd></div><div class="tile"><dt>Grad commuter</dt><dd>$75 / year</dd></div></dl>
+<div class="split split--fill">
+<div class="card mapcard">
+<div class="mapcard__top">
+<div role="group" aria-labelledby="gl"><span id="gl" class="sr-only">Show lot types and services on the map</span><ul class="chips" id="chips"></ul></div>
+<div class="selline" id="selline" aria-live="polite"></div>
+</div>
+<div class="map" id="map"><div class="empty" id="empty" hidden><div role="status">Check a type to see it on the map.</div></div></div>
+<p id="map-status" class="sr-only" role="status" aria-live="polite"></p>
+<div class="mapfoot"><span>Footprints and roads: OpenStreetMap contributors. Lot positions: Bentley campus map data. Chargers approximate.</span></div>
+<details class="listview" id="lotlist"><summary>View lots as a list</summary><div class="lv"></div></details>
+</div>
+<div style="display:grid;gap:24px">
+<aside class="card card--top" aria-labelledby="gl-h"><div class="card__body info" style="padding-top:20px"><h2 id="gl-h" style="font-size:20px">At a glance</h2>
+<dl class="kv"><dt>Visitors</dt><dd>Park in Lot 2 only.</dd><dt>Commuters</dt><dd>Lots 6, 7, 8, and 9.</dd><dt>GPS</dt><dd>175 Forest Street, Waltham, MA 02452</dd></dl>
+<p style="margin-top:16px"><button type="button" class="btn btn--ghost btn--block" data-directions>Driving directions <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></p></div></aside>
+<aside class="card" aria-labelledby="pi-h"><div class="card__head"><h2 id="pi-h">Parking info</h2></div><div class="card__body info">
+<section><h3>Parking Portal</h3><p>Register your vehicle and get your e-permit at bentley.aimsparking.com. Temporary passes are sold there too.</p></section>
+<section><h3>First-Year Residents</h3><p>No cars on campus unless approved. If approved, park in Lot 1W only.</p></section>
+<section><h3>Out-of-State Students</h3><p>File the Non-Resident Driver Statement in the Parking Portal.</p></section>
+<section><h3>Good to Know</h3><p>Park in white lined spaces only. Winter parking limits apply Jan. 1 to Mar. 31.</p>
+<p style="margin-top:14px"><a class="btn btn--block" href="https://bentley.aimsparking.com" target="_blank" rel="noopener"><span>Open the Parking Portal<small>bentley.aimsparking.com</small></span><span class="sr-only">(opens in a new tab)</span></a></p></section>
+<section><p><a class="link-arrow" href="faq.html?cat=driving">More parking questions <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p></section>
+</div></aside></div></div>
+<section class="section" style="padding-top:40px" aria-label="More ways to park"><div class="cards3">
+<article class="card card--top" style="padding:24px"><h3>Carpool spots</h3><p style="margin-top:8px">Seven spots in Lots 1E, 3, 5, 7 and 9. Get a hangtag at the Card Office in the Police Building with your carpool buddy, your Bentley IDs and your vehicle registrations.</p></article>
+<article class="card card--top" style="padding:24px"><h3>EV Charging</h3><p style="margin-top:8px">Four ChargePoint stations, two cars each. Two are on College Drive behind the LaCava Center. The Arena station is for the Bentley community only. Sign up on ChargePoint and pay Bentley&rsquo;s base electricity rate. Park in green EV spaces only while charging.</p></article>
+<article class="card card--top" style="padding:24px"><h3>Accessibility</h3><p style="margin-top:8px">Accessible spaces need a state placard or a city temporary pass. For shuttle accommodations, email SM_Campusservices@bentley.edu.</p></article>
+</div></section></div>
+</div>
+</main>
+<div id="chrome-bottom"></div>
+<noscript><p style="padding:24px">This prototype needs JavaScript for the maps, filters and directions.</p></noscript>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/osm-data.js"></script>
+<script src="assets/js/shuttle-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

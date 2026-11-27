@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus map | Bentley Transportation</title>
+<meta name="description" content="Interactive Bentley campus map with parking lots, EV charging, carpool spots, bike amenities and the shuttle hub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="explorer" data-skel="map" data-eco="shuttle:Shuttle or transit,bike,drive" data-nav="hub">
+<a class="skip" href="#main">Skip to main content</a>
+<div id="chrome-top"></div>
+<main id="main" tabindex="-1">
+<div id="skeleton"></div>
+<div id="content">
+<section class="phead"><div class="wrap phead__in"><div><a class="back" href="index.html"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 3.5L2.5 8 7 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to Transportation</a><p class="eyebrow">Bentley University &middot; Campus map</p><h1>Campus map</h1><p class="lead">Find parking, EV charging, bike racks and the shuttle hub in one place.</p></div></div></section>
+<div class="wrap" style="margin-top:32px"><div class="card mapcard">
+<div class="mapcard__top">
+<div class="explore__find"><div><label for="find" style="font-weight:600;color:var(--navy);font-size:14px;display:block;margin-bottom:6px">Find a lot, charger or bike spot</label><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Try &ldquo;Lot 7&rdquo; or &ldquo;Morison&rdquo;" autocomplete="off" aria-describedby="find-n"></div></div>
+<div><p id="find-n" class="hint" role="status" style="min-height:22px;margin-top:26px"></p><ul id="find-r" aria-label="Matching places"></ul></div></div>
+<div role="group" aria-labelledby="gl"><span id="gl" class="sr-only">Choose what to show on the map</span><ul class="chips" id="chips"></ul></div>
+</div>
+<div class="map map--tall" id="map"><div class="empty" id="empty" hidden><div role="status">Check a layer to see it on the map.</div></div></div>
+<p id="map-status" class="sr-only" role="status" aria-live="polite"></p>
+<div class="mapfoot"><span>Building footprints and roads: OpenStreetMap contributors. Item positions: Bentley campus map data. EV charger positions are approximate.</span></div>
+<details class="listview" id="findlist"><summary>View everything as a list</summary><div class="lv"></div></details>
+</div></div>
+</div>
+</main>
+<div id="chrome-bottom"></div>
+<noscript><p style="padding:24px">This prototype needs JavaScript for the maps, filters and directions.</p></noscript>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/osm-data.js"></script>
+<script src="assets/js/shuttle-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>
