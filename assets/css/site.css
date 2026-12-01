@@ -420,3 +420,8 @@ details.listview .lv{padding:0 16px 16px;display:grid;grid-template-columns:repe
   .map__note{left:8px;bottom:8px;right:64px;max-width:none;font-size:11px;line-height:1.3}
 }
 .pop:focus-visible,.pop:focus{outline:3px solid #ffbf47;outline-offset:2px}
+
+/* WCAG 2.2 target size (2.5.8): interactive controls are at least 24 by 24 CSS px */
+.ftr nav a,.ftr__in nav a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+.back,.link-arrow{display:inline-flex;align-items:center;min-height:24px}
+li>button:not([class]){display:inline-flex;align-items:center;min-height:24px;min-width:24px}

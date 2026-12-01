@@ -141,14 +141,15 @@
       var n = b[0], deck = /^Lot /.test(n), acad = ACAD[n], resi = RESI[n];
       el('path', { d: ring(b[1]), fill: deck ? '#cdd6dc' : acad ? '#cfe3f3' : resi ? '#fbdcd3' : '#d6dfe5', stroke: deck ? '#8c99a3' : acad ? '#4f86b5' : resi ? '#d98d78' : '#8d9fad', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
     });
-    D.b.forEach(function (b) { var t = BNAME[b[0]]; if (!t) return; var ct = centroid(b[1]); text(g, ct[0], ct[1] + 4, t, { size: 12, fill: '#3e556a', weight: 600, halo: true }); });
+    var LNUDGE = { 'LaCava Center': [30, 12], 'Jennison': [22, 16], 'Morison': [14, -14], 'Orchard N': [16, -8], 'Police': [-18, 0], 'Slade': [20, -10], 'Falcone W': [-14, 0], 'Falcone E': [10, 0], 'Lindsay': [4, -16], 'Kresge': [-4, -20], 'Orchard S': [-26, 14], 'Dana Center': [44, 22] };
+    D.b.forEach(function (b) { var t = BNAME[b[0]]; if (!t) return; var ct = centroid(b[1]), nd = LNUDGE[t] || [0, 0]; text(g, ct[0] + nd[0], ct[1] + 4 + nd[1], t, { size: 12, fill: '#3e556a', weight: 600, halo: true }); });
     /* road names along the street */
     var defs = el('defs', {}, layer);
     function along(id, pts, label, off, size) { var pid = 'rp-' + id; el('path', { id: pid, d: 'M' + poly(pts) }, defs); var t = el('text', { 'font-family': 'Inter,Segoe UI,Arial,sans-serif', 'font-size': size || 12, 'font-weight': 600, fill: '#fff', 'letter-spacing': '.4', 'pointer-events': 'none', 'paint-order': 'stroke', stroke: '#3b434b', 'stroke-width': 3, 'stroke-linejoin': 'round' }, g); var tp = el('textPath', { href: '#' + pid, startOffset: off }, t); tp.textContent = label; try { tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + pid); } catch (e) { } }
     var fs = rd.filter(function (r) { return r[1] === 'Forest Street'; })[0], bs = rd.filter(function (r) { return r[1] === 'Beaver Street' && r[2].length > 40; })[0], cd = rd.filter(function (r) { return r[1] === 'College Drive' && r[2].indexOf('413,292 474,235') === 0; })[0];
     if (fs) { var rev = fs[2].split(' ').reverse().join(' '); along('forest', rev, 'Forest Street', '38%', 13); }
     if (bs) along('beaver', bs[2], 'Beaver Street', '28%', 13);
-    if (cd) along('college', cd[2], 'College Drive', '34%', 11);
+    if (cd) along('college', cd[2], 'College Drive', '52%', 11);
     var e = c.entrance, mg = el('g', {}, layer);
     el('circle', { cx: e.x, cy: e.y, r: 8, fill: NAVY, stroke: '#fff', 'stroke-width': 2.4 }, mg);
     var lb = el('g', {}, mg); el('rect', { x: e.x - 112, y: e.y - 12, width: 96, height: 24, rx: 5, fill: '#fff', stroke: NAVY, 'stroke-width': 1.8 }, lb); text(lb, e.x - 64, e.y + 5, 'Main Entrance', { size: 12, fill: NAVY, weight: 700 });
@@ -211,8 +212,8 @@
       var r = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, fill: fill, stroke: l.type === 'visitor' ? '#005f99' : NAVY, 'stroke-width': 2.5, 'stroke-dasharray': l.type === 'staff' ? '7 5' : null }, g);
       text(g, 0, 6, (l.n.length > 3 ? 'L' : 'L') + l.n, { size: 17, weight: 700, fill: tc });
       focusRect(g, w, h);
-      if (l.type === 'visitor') { var vb = el('g', { transform: 'translate(' + (w / 2 + 62) + ' 0)', 'pointer-events': 'none' }, g); el('rect', { x: -52, y: -15, width: 104, height: 30, rx: 6, fill: '#fff', stroke: NAVY, 'stroke-width': 2 }, vb); text(vb, 0, 5, 'Visitor Lot 2', { size: 14, weight: 700, fill: NAVY }); }
-      if (l.carpool) { var cb = el('g', { 'class': 'cp', transform: 'translate(' + (w / 2 - 2) + ' ' + (-h / 2 + 2) + ')', 'pointer-events': 'none' }, layers.lots === g.parentNode ? g : g); el('circle', { r: 12, fill: '#f26e52', stroke: '#fff', 'stroke-width': 2.500 }, cb); text(cb, 0, 5, l.carpool > 1 ? '2' : 'C', { size: 13, weight: 800, fill: '#fff' }); }
+      if (l.type === 'visitor') { var vb = el('g', { transform: g.getAttribute('transform') + ' translate(' + (w / 2 + 62) + ' 0)', 'pointer-events': 'none', 'aria-hidden': 'true' }, layers.lots); g.__lbl = vb; el('rect', { x: -52, y: -15, width: 104, height: 30, rx: 6, fill: '#fff', stroke: NAVY, 'stroke-width': 2 }, vb); text(vb, 0, 5, 'Visitor Lot 2', { size: 14, weight: 700, fill: NAVY }); }
+      if (l.carpool) { var cb = el('g', { 'class': 'cp', transform: 'translate(' + (w / 2 - 2) + ' ' + (-h / 2 + 2) + ')', 'pointer-events': 'none' }, layers.lots === g.parentNode ? g : g); el('circle', { r: 12, fill: '#c93a1f', stroke: '#fff', 'stroke-width': 2.500 }, cb); el('path', { d: l.carpool > 1 ? 'M-4.2 -1.2a2.3 2.3 0 1 0 0.01 0M-7.6 5.4a3.4 3.4 0 0 1 6.8 0M3.6 -1.6a2 2 0 1 0 0.01 0M1.6 5.4a3 3 0 0 1 6 0' : 'M0 -4.6a2.5 2.5 0 1 0 0.01 0M-4.6 5.6a4.6 4.6 0 0 1 9.2 0', fill: 'none', stroke: '#fff', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, cb); }
       reg(l.id, 'lot', l, g, function () {
         return '<h3>Lot ' + l.n + '</h3><p><strong>' + t.label + '</strong>' + (l.id === 'L2' ? ' (visitors)' : '') + '</p>' + (l.note ? '<p>' + C.esc(l.note) + '</p>' : '<p>No special notes. Check your permit type in the Parking Portal.</p>') + (l.carpool ? '<div class="tags"><span class="tag">Carpool spot' + (l.carpool > 1 ? 's: ' + l.carpool : '') + '</span></div>' : '');
       }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
@@ -260,7 +261,7 @@
     return {
       pz: pz, items: items, select: select, setSel: setSel,
       showLayer: function (n, v) { if (layers[n]) layers[n].setAttribute('display', v ? 'inline' : 'none'); if (n === 'trails' && o.trails !== false) { pz.setBox(v ? null : { x: 0, y: 0, w: 770, h: 1040 }); } },
-      showWhere: function (fn) { Object.keys(items).forEach(function (id) { var it = items[id], v = fn(it); it.g.setAttribute('display', v ? 'inline' : 'none'); if (!v && selected === id) { pz.closePop(true); setSel(null); if (o.onSelect) o.onSelect(null, null); } }); },
+      showWhere: function (fn) { Object.keys(items).forEach(function (id) { var it = items[id], v = fn(it); it.g.setAttribute('display', v ? 'inline' : 'none'); if (it.g.__lbl) it.g.__lbl.setAttribute('display', v ? 'inline' : 'none'); if (!v && selected === id) { pz.closePop(true); setSel(null); if (o.onSelect) o.onSelect(null, null); } }); },
       showCarpool: function (v) { Array.prototype.forEach.call(host.querySelectorAll('.cp'), function (n) { n.setAttribute('display', v ? 'inline' : 'none'); }); },
       count: function (fn) { return Object.keys(items).filter(function (id) { var it = items[id]; return it.g.getAttribute('display') !== 'none' && fn(it); }).length; }
     };

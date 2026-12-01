@@ -24,40 +24,40 @@ window.BT = (function () {
     { id: 'L3', n: '3', type: 'commuter', x: 353, y: 257, note: 'Carpool spot in the corner closest to the Rauch Administration Center.', carpool: 1 },
     { id: 'L5', n: '5', type: 'staff', x: 611, y: 286, note: 'Just north of the LaCava Center. One carpool spot.', carpool: 1 },
     { id: 'L6', n: '6', type: 'commuter', x: 575, y: 197 },
-    { id: 'L7', n: '7', type: 'commuter', x: 649, y: 299, note: 'Near Morison Hall. One carpool spot.', carpool: 1 },
-    { id: 'L8', n: '8', type: 'commuter', x: 696, y: 313 },
-    { id: 'L9', n: '9', type: 'commuter', x: 725, y: 310, note: 'Near Morison Hall and the Adamian Academic Center. Two carpool spots.', carpool: 2 },
+    { id: 'L7', n: '7', type: 'commuter', x: 668, y: 268, note: 'Near Morison Hall. One carpool spot.', carpool: 1 },
+    { id: 'L8', n: '8', type: 'commuter', x: 700, y: 320 },
+    { id: 'L9', n: '9', type: 'commuter', x: 757, y: 302, note: 'Near Morison Hall and the Adamian Academic Center. Two carpool spots.', carpool: 2 },
     { id: 'L11', n: '11', type: 'resident', x: 285, y: 335 },
     { id: 'L12', n: '12', type: 'resident', x: 229, y: 438 },
     { id: 'L13', n: '13', type: 'staff', x: 418, y: 626 },
     { id: 'L16', n: '16', type: 'resident', x: 548, y: 585 },
     { id: 'L17', n: '17', type: 'resident', x: 241, y: 509 },
-    { id: 'L18', n: '18', type: 'staff', x: 465, y: 591 },
+    { id: 'L18', n: '18', type: 'staff', x: 474, y: 600 },
     { id: 'L19', n: '19', type: 'resident', x: 583, y: 666 },
     { id: 'L20', n: '20', type: 'commuter', x: 587, y: 741 },
     { id: 'L21', n: '21', type: 'resident', x: 96, y: 667 },
     { id: 'L22', n: '22', type: 'commuter', x: 111, y: 943 },
     { id: 'L23', n: '23', type: 'staff', x: 86, y: 839 },
-    { id: 'L29', n: '29', type: 'staff', x: 371, y: 609 },
+    { id: 'L29', n: '29', type: 'staff', x: 360, y: 598 },
     { id: 'L31', n: '31', type: 'commuter', x: 421, y: 836 },
-    { id: 'L34', n: '34', type: 'staff', x: 109, y: 731 },
+    { id: 'L34', n: '34', type: 'staff', x: 80, y: 705 },
     { id: 'L44-47', n: '44-47', type: 'resident', x: null, y: null, note: 'North Campus, reached by the North Campus shuttle stop. Not shown on this map.' }
   ];
 
   var ev = [
-    { id: 'ev1', name: 'College Drive, behind LaCava Center (1 of 2)', x: 425, y: 258, note: 'ChargePoint station, charges two cars at once. Position is approximate.' },
-    { id: 'ev2', name: 'College Drive, behind LaCava Center (2 of 2)', x: 441, y: 243, note: 'ChargePoint station, charges two cars at once. Position is approximate.' },
+    { id: 'ev1', name: 'College Drive, behind LaCava Center (1 of 2)', x: 425, y: 264, note: 'ChargePoint station, charges two cars at once. Position is approximate.' },
+    { id: 'ev2', name: 'College Drive, behind LaCava Center (2 of 2)', x: 458, y: 247, note: 'ChargePoint station, charges two cars at once. Position is approximate.' },
     { id: 'ev3', name: 'Front of Miller Parking Deck', x: 300, y: 404, note: 'Near Miller Hall’s side entrance. Charges two cars at once. Position is approximate.' },
     { id: 'ev4', name: 'Arena lot on Beaver Street', x: 470, y: 676, note: 'Bentley community only. Charges two cars at once. Position is approximate.' }
   ];
   var acc = [
-    { id: 'acc22', name: 'Lot 22 accessible parking', x: 134, y: 931 },
+    { id: 'acc22', name: 'Lot 22 accessible parking', x: 160, y: 928 },
     { id: 'acc21', name: 'Lot 21 accessible parking', x: 141, y: 679 },
-    { id: 'acc13', name: 'Lot 13 accessible parking', x: 432, y: 630 },
-    { id: 'acc17', name: 'Lot 17 accessible parking', x: 263, y: 509 },
-    { id: 'acc12', name: 'Lot 12 accessible parking', x: 238, y: 418 },
+    { id: 'acc13', name: 'Lot 13 accessible parking', x: 458, y: 630 },
+    { id: 'acc17', name: 'Lot 17 accessible parking', x: 286, y: 509 },
+    { id: 'acc12', name: 'Lot 12 accessible parking', x: 229, y: 404 },
     { id: 'acc8', name: 'Lot 8 accessible parking', x: 709, y: 385 },
-    { id: 'acc5', name: 'Lot 5 accessible parking', x: 611, y: 286 },
+    { id: 'acc5', name: 'Lot 5 accessible parking', x: 568, y: 286 },
     { id: 'acc2', name: 'Lot 2 accessible parking', x: 430, y: 224 },
     { id: 'acc14', name: 'Lot 14 accessible parking', x: 389, y: 324 }
   ];
