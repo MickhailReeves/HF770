@@ -237,6 +237,10 @@
     function net() { if (off) off.hidden = !(sim.offline || navigator.onLine === false); }
     net(); window.addEventListener('offline', net); window.addEventListener('online', net);
 
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return; var pp = $('#proto-panel'); if (!pp || pp.hidden || !e.target.closest || !e.target.closest('#proto')) return;
+      pp.hidden = true; var tb = $('.proto > button'); if (tb) { tb.setAttribute('aria-expanded', 'false'); tb.focus(); }
+    });
     document.addEventListener('click', function (e) {
       var o = e.target.closest('[data-open]');
       if (o) { e.preventDefault(); if (o.getAttribute('data-open') === 'eco') ecoDialog(); if (o.getAttribute('data-open') === 'search') searchDialog(); }

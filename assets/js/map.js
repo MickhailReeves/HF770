@@ -15,7 +15,8 @@
     var hint = document.createElement('span'); hint.className = 'sr-only'; hint.id = hintId; hint.textContent = 'Interactive map. Use the arrow keys to pan, plus and minus to zoom, and zero to reset. Tab to reach locations.'; host.appendChild(hint); host.setAttribute('aria-describedby', hintId);
     var st = { k: 1, x: 0, y: 0, fit: 1, touched: false }, layers = {}, api = {};
     function size() { var r = host.getBoundingClientRect(); return { w: r.width, h: r.height }; }
-    function apply() { vp.setAttribute('transform', 'translate(' + st.x.toFixed(2) + ' ' + st.y.toFixed(2) + ') scale(' + st.k.toFixed(4) + ')'); }
+    function hits() { Array.prototype.forEach.call(svg.querySelectorAll('.hit'), function (c) { c.setAttribute('r', (13 / (st.k * (+c.getAttribute('data-sc') || 1))).toFixed(2)); }); }
+    function apply() { vp.setAttribute('transform', 'translate(' + st.x.toFixed(2) + ' ' + st.y.toFixed(2) + ') scale(' + st.k.toFixed(4) + ')'); hits(); }
     function clamp() {
       var s = size(), cw = o.w * st.k, ch = o.h * st.k, m = 0.25;
       st.x = Math.min(s.w * (1 - m), Math.max(s.w * m - cw, st.x)); st.y = Math.min(s.h * (1 - m), Math.max(s.h * m - ch, st.y));
@@ -32,7 +33,7 @@
       if (animate) tween(nk, nx, ny); else { st.k = nk; st.x = nx; st.y = ny; clamp(); apply(); }
     }
     function center() { var s = size(); return { x: s.w / 2, y: s.h / 2 }; }
-    api.fit = fit;
+    api.fit = fit; api.hits = hits;
     api.setBox = function (b) { st.box = b; var t = target(); if (!t) return; st.fit = t.k; st.touched = false; tween(t.k, t.x, t.y); };
     api.zoom = function (f) { var c = center(); zoomAt(f, c.x, c.y, true); };
     api.pan = function (dx, dy) { st.x += dx; st.y += dy; st.touched = true; clamp(); apply(); };
@@ -71,6 +72,17 @@
     function up(e) { delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (drag && Object.keys(ptrs).length === 0) { drag = null; host.classList.remove('is-dragging'); if (suppress) setTimeout(function () { suppress = false; }, 0); } }
     svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
     svg.addEventListener('click', function (e) { if (suppress) { e.stopPropagation(); e.preventDefault(); suppress = false; } }, true);
+    /* touch-friendly: a tap within 13px of a pin, but not on a pin, opens the nearest pin (hit circles take no pointer events so they never cover a neighbour) */
+    svg.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('g[role=button]')) return;
+      var best = null, bd = 13.5;
+      Array.prototype.forEach.call(svg.querySelectorAll('.hit'), function (c) {
+        var r = c.getBoundingClientRect(); if (!r.width) return;
+        var d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        if (d < bd) { bd = d; best = c.parentNode; }
+      });
+      if (best) { e.stopPropagation(); best.dispatchEvent(new MouseEvent('click', { bubbles: false, clientX: e.clientX, clientY: e.clientY })); }
+    });
     host.addEventListener('wheel', function (e) { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); var r = host.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
     host.addEventListener('keydown', function (e) {
       if (e.target !== host) return; var s = 60, h = true;
@@ -164,6 +176,7 @@
   };
   function pinShell(parent, x, y, label, onActivate, pressed, sc) {
     var g = el('g', { 'class': 'pin', transform: 'translate(' + x + ' ' + y + ')' + (sc ? ' scale(' + sc + ')' : ''), role: 'button', tabindex: 0, 'aria-label': label, 'aria-pressed': pressed === undefined ? null : 'false', style: 'cursor:pointer;outline:none' }, parent);
+    el('circle', { 'class': 'hit', r: 13, 'data-sc': sc || 1, fill: 'none', 'pointer-events': 'none' }, g);
     function act(e) { onActivate(e, g); }
     g.addEventListener('click', function (e) { e.stopPropagation(); act(e); });
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); g.__kbd = true; act(e); } });
@@ -258,6 +271,7 @@
     if (o.hub) row(SWt.hub || '', 'Shuttle hub');
     lg.innerHTML = '<ul>' + rows.join('') + '</ul>'; host.appendChild(lg);
     Object.keys(items).forEach(function (k) { items[k].g.querySelectorAll('text').forEach(function (t) { t.setAttribute('aria-hidden', 'true'); }); });
+    pz.hits();
     return {
       pz: pz, items: items, select: select, setSel: setSel,
       showLayer: function (n, v) { if (layers[n]) layers[n].setAttribute('display', v ? 'inline' : 'none'); if (n === 'trails' && o.trails !== false) { pz.setBox(v ? null : { x: 0, y: 0, w: 770, h: 1040 }); } },
@@ -364,6 +378,7 @@
     }
     pz.onClose = function () { if (selected) { selected.g.setAttribute('aria-pressed', 'false'); selected.ring.setAttribute('display', 'none'); selected = null; } };
     var empty = document.createElement('div'); empty.className = 'empty'; empty.hidden = true; empty.innerHTML = '<div role="status">No routes selected. Check a route to see it on the map.</div>'; host.appendChild(empty);
+    pz.hits();
     return {
       pz: pz, stops: stops, select: select, routes: RT,
       update: function (checked) {
