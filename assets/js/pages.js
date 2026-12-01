@@ -103,8 +103,9 @@
     /* list */
     var lv = $('#lotlist .lv');
     lv.innerHTML = Object.keys(T).map(function (k) { return '<div><h4>' + T[k].label + '</h4><ul>' + BT.lots.filter(function (l) { return l.type === k; }).map(function (l) { return '<li><button type="button" data-lot="' + l.id + '">Lot ' + l.n + '</button>' + (l.carpool ? ' (carpool)' : '') + '</li>'; }).join('') + '</ul></div>'; }).join('') +
-      '<div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li><button type="button" data-lot="' + e.id + '">' + esc(e.name) + '</button></li>'; }).join('') + '</ul></div>';
-    lv.addEventListener('click', function (e) { var b = e.target.closest('[data-lot]'); if (!b || !cm) return; var id = b.getAttribute('data-lot'), it = cm.items[id]; if (it.g.getAttribute('display') === 'none') { var k = it.type === 'ev' ? 'c-ev' : 'c-' + it.data.type; var inp = $('#' + k); inp.checked = true; inp.dispatchEvent(new Event('change')); } cm.select(id, { pan: true }); host.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      '<div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li><button type="button" data-lot="' + e.id + '">' + esc(e.name) + '</button></li>'; }).join('') + '</ul></div>' +
+      '<div><h4>Accessible parking</h4><ul>' + BT.acc.map(function (a) { return '<li><button type="button" data-lot="' + a.id + '">' + esc(a.name) + '</button></li>'; }).join('') + '</ul></div>';
+    lv.addEventListener('click', function (e) { var b = e.target.closest('[data-lot]'); if (!b || !cm) return; var id = b.getAttribute('data-lot'), it = cm.items[id]; if (it.g.getAttribute('display') === 'none') { var k = it.type === 'ev' ? 'c-ev' : it.type === 'acc' ? 'c-acc' : 'c-' + it.data.type; var inp = $('#' + k); inp.checked = true; inp.dispatchEvent(new Event('change')); } cm.select(id, { pan: true }); host.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
 
     /* directions pop-up */
     var D = BT.directions;
