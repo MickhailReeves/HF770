@@ -153,14 +153,14 @@
       var n = b[0], deck = /^Lot /.test(n), acad = ACAD[n], resi = RESI[n];
       el('path', { d: ring(b[1]), fill: deck ? '#cdd6dc' : acad ? '#cfe3f3' : resi ? '#fbdcd3' : '#d6dfe5', stroke: deck ? '#8c99a3' : acad ? '#4f86b5' : resi ? '#d98d78' : '#8d9fad', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, g);
     });
-    var LNUDGE = { 'LaCava Center': [30, 12], 'Jennison': [22, 16], 'Morison': [14, -14], 'Orchard N': [16, -8], 'Police': [-18, 0], 'Slade': [20, -10], 'Falcone W': [-14, 0], 'Falcone E': [10, 0], 'Lindsay': [4, -16], 'Kresge': [-4, -20], 'Orchard S': [-26, 14], 'Dana Center': [44, 22] };
+    var LNUDGE = { 'LaCava Center': [30, 12], 'Jennison': [22, 16], 'Morison': [14, -14], 'Orchard N': [16, -8], 'Police': [-18, 0], 'Slade': [20, -10], 'Falcone W': [-14, 0], 'Falcone E': [10, 0], 'Lindsay': [4, -16], 'Kresge': [-46, -28], 'Orchard S': [-26, 14], 'Dana Center': [44, 22] };
     D.b.forEach(function (b) { var t = BNAME[b[0]]; if (!t) return; var ct = centroid(b[1]), nd = LNUDGE[t] || [0, 0]; text(g, ct[0] + nd[0], ct[1] + 4 + nd[1], t, { size: 12, fill: '#3e556a', weight: 600, halo: true }); });
     /* road names along the street */
     var defs = el('defs', {}, layer);
     function along(id, pts, label, off, size) { var pid = 'rp-' + id; el('path', { id: pid, d: 'M' + poly(pts) }, defs); var t = el('text', { 'font-family': 'Inter,Segoe UI,Arial,sans-serif', 'font-size': size || 12, 'font-weight': 600, fill: '#fff', 'letter-spacing': '.4', 'pointer-events': 'none', 'paint-order': 'stroke', stroke: '#3b434b', 'stroke-width': 3, 'stroke-linejoin': 'round' }, g); var tp = el('textPath', { href: '#' + pid, startOffset: off }, t); tp.textContent = label; try { tp.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#' + pid); } catch (e) { } }
     var fs = rd.filter(function (r) { return r[1] === 'Forest Street'; })[0], bs = rd.filter(function (r) { return r[1] === 'Beaver Street' && r[2].length > 40; })[0], cd = rd.filter(function (r) { return r[1] === 'College Drive' && r[2].indexOf('413,292 474,235') === 0; })[0];
     if (fs) { var rev = fs[2].split(' ').reverse().join(' '); along('forest', rev, 'Forest Street', '38%', 13); }
-    if (bs) along('beaver', bs[2], 'Beaver Street', '28%', 13);
+    if (bs) along('beaver', bs[2], 'Beaver Street', '20%', 13);
     if (cd) along('college', cd[2], 'College Drive', '52%', 11);
     var e = c.entrance, mg = el('g', {}, layer);
     el('circle', { cx: e.x, cy: e.y, r: 8, fill: NAVY, stroke: '#fff', 'stroke-width': 2.4 }, mg);

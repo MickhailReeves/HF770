@@ -29,7 +29,7 @@ window.BT = (function () {
     { id: 'L9', n: '9', type: 'commuter', x: 757, y: 302, note: 'Near Morison Hall and the Adamian Academic Center. Two carpool spots.', carpool: 2 },
     { id: 'L11', n: '11', type: 'resident', x: 285, y: 335 },
     { id: 'L12', n: '12', type: 'resident', x: 229, y: 438 },
-    { id: 'L13', n: '13', type: 'staff', x: 418, y: 626 },
+    { id: 'L13', n: '13', type: 'staff', x: 418, y: 664 },
     { id: 'L16', n: '16', type: 'resident', x: 548, y: 585 },
     { id: 'L17', n: '17', type: 'resident', x: 241, y: 509 },
     { id: 'L18', n: '18', type: 'staff', x: 474, y: 600 },
@@ -53,13 +53,13 @@ window.BT = (function () {
   var acc = [
     { id: 'acc22', name: 'Lot 22 accessible parking', x: 160, y: 928 },
     { id: 'acc21', name: 'Lot 21 accessible parking', x: 141, y: 679 },
-    { id: 'acc13', name: 'Lot 13 accessible parking', x: 458, y: 630 },
-    { id: 'acc17', name: 'Lot 17 accessible parking', x: 286, y: 509 },
+    { id: 'acc13', name: 'Lot 13 accessible parking', x: 419, y: 622 },
+    { id: 'acc17', name: 'Lot 17 accessible parking', x: 187, y: 515 },
     { id: 'acc12', name: 'Lot 12 accessible parking', x: 229, y: 404 },
     { id: 'acc8', name: 'Lot 8 accessible parking', x: 709, y: 385 },
-    { id: 'acc5', name: 'Lot 5 accessible parking', x: 568, y: 286 },
+    { id: 'acc5', name: 'Lot 5 accessible parking', x: 599, y: 259 },
     { id: 'acc2', name: 'Lot 2 accessible parking', x: 430, y: 224 },
-    { id: 'acc14', name: 'Lot 14 accessible parking', x: 389, y: 324 }
+    { id: 'acc14', name: 'Lot 14 accessible parking', x: 342, y: 300 }
   ];
   var hub = { id: 'hub', name: 'LaCava Shuttle Hub', x: 575, y: 251 };
 
