@@ -10,18 +10,19 @@ window.BT = (function () {
   var campus = { w: 870, h: 1225, shift: [10, -30], entrance: { x: 313, y: 64 } };
 
   /* ---------- Parking lots ----------
-     type: visitor | commuter | resident | staff (Faculty / Staff). Positions are schematic. */
+     type: visitor | commuter | general | resident | staff (Faculty / Staff). Positions are schematic. */
   var lotTypes = {
     visitor: { label: 'Visitor', short: 'Visitor' },
-    commuter: { label: 'General / Commuter', short: 'Commuter' },
+    commuter: { label: 'Commuter', short: 'Commuter' },
+    general: { label: 'General', short: 'General' },
     resident: { label: 'Resident', short: 'Resident' },
     staff: { label: 'Faculty / Staff', short: 'Faculty / Staff' }
   };
   var lots = [
-    { id: 'L1E', n: '1E', type: 'commuter', x: 455, y: 124, note: 'Student commuter lot.', carpool: 2 },
+    { id: 'L1E', n: '1E', type: 'general', x: 455, y: 124, note: 'Student commuter lot.', carpool: 2 },
     { id: 'L1W', n: '1W', type: 'resident', x: 384, y: 56, note: 'First-year residents with an approved car park here.' },
     { id: 'L2', n: '2', type: 'visitor', x: 450, y: 180, note: 'The only lot for visitors.' },
-    { id: 'L3', n: '3', type: 'commuter', x: 353, y: 257, note: 'Carpool spot in the corner closest to the Rauch Administration Center.', carpool: 1 },
+    { id: 'L3', n: '3', type: 'general', x: 353, y: 257, note: 'Carpool spot in the corner closest to the Rauch Administration Center.', carpool: 1 },
     { id: 'L5', n: '5', type: 'staff', x: 611, y: 286, note: 'Just north of the LaCava Center. One carpool spot.', carpool: 1 },
     { id: 'L6', n: '6', type: 'commuter', x: 575, y: 197 },
     { id: 'L7', n: '7', type: 'commuter', x: 668, y: 268, note: 'Near Morison Hall. One carpool spot.', carpool: 1 },
@@ -34,12 +35,12 @@ window.BT = (function () {
     { id: 'L17', n: '17', type: 'resident', x: 241, y: 509 },
     { id: 'L18', n: '18', type: 'staff', x: 474, y: 600 },
     { id: 'L19', n: '19', type: 'resident', x: 583, y: 666 },
-    { id: 'L20', n: '20', type: 'commuter', x: 587, y: 741 },
+    { id: 'L20', n: '20', type: 'general', x: 587, y: 741 },
     { id: 'L21', n: '21', type: 'resident', x: 96, y: 667 },
-    { id: 'L22', n: '22', type: 'commuter', x: 111, y: 943 },
+    { id: 'L22', n: '22', type: 'general', x: 111, y: 943 },
     { id: 'L23', n: '23', type: 'staff', x: 86, y: 839 },
     { id: 'L29', n: '29', type: 'staff', x: 360, y: 598 },
-    { id: 'L31', n: '31', type: 'commuter', x: 421, y: 836 },
+    { id: 'L31', n: '31', type: 'general', x: 421, y: 836 },
     { id: 'L34', n: '34', type: 'staff', x: 80, y: 705 },
     { id: 'L44-47', n: '44-47', type: 'resident', x: null, y: null, note: 'North Campus, reached by the North Campus shuttle stop. Not shown on this map.' }
   ];
@@ -155,7 +156,6 @@ window.BT = (function () {
     { id: 'bike-park', cat: 'biking', q: 'Where can I lock my bike?', a: 'Bike racks are in 9 campus locations, open to students, faculty, staff and visitors: LaCava Center, Morison Hall, Lindsay Hall, Smith Technology Center, Kresge Hall, Student Center, the Arena, Orchard South and Dana Athletic Center.' },
     { id: 'bike-shower', cat: 'biking', q: 'Are there showers for people who bike or walk in?', a: 'Yes, at three places: Morison Hall (Room 315), Jennison Hall (Room 127) and the Dana Center locker rooms.' },
     { id: 'bike-fix', cat: 'biking', q: 'Can I fix a flat or adjust my brakes on campus?', a: 'Yes. The Dero Bike Fix-It Station is on the Morison Hall porch, facing the LaCava Center. It has the tools and an air pump for basic repairs, from fixing a flat to adjusting brakes and derailleurs. Hang your bike from the arms so the pedals and wheels spin freely.' },
-    { id: 'bike-trails', cat: 'biking', q: 'Are there bike trails nearby?', a: 'The Waltham Wayside Trail is under construction and will connect to the Mass Central Rail Trail, with access points on Beaver Street near the Arena, Lyman Street and Linden Street. The Mass Central Rail Trail is a 104-mile path from Northampton to Boston.' },
     { id: 'bike-help', cat: 'biking', q: 'What if my bike breaks down on the road?', a: 'AAA Bicycle Roadside Assistance covers roadside repairs. If AAA cannot fix the bike, it offers free rides. The League of American Bicyclists also publishes bike safety videos. Bentley is a Bronze Bicycle Friendly University.' },
     { id: 'eco-what', cat: 'eco', q: 'What is the environmental cost shown at the top of each page?', a: 'It estimates the greenhouse gases (kg of CO₂e) one person produces on a trip of the length you pick, and compares each option with driving alone. Stars show how much each option saves compared with driving alone.' },
     { id: 'eco-how', cat: 'eco', q: 'How are the numbers calculated?', a: 'Trip length times an emissions factor for each way of traveling. Driving alone uses the EPA figure for an average gasoline car. Some values are estimates or placeholders and are labeled that way in the “How we estimate” window.' }

@@ -56,7 +56,7 @@ def page(fn,title,desc,body,data_page,skel='detail',eco='shuttle:Shuttle or tran
 
 def phead(eyebrow,h1,lead,badge=None,back=True):
     b='<span class="badge" data-badge="%s" data-size="56"></span>'%badge if badge else ''
-    bk='<a class="back" href="index.html">%s Back to Transportation</a>'%BACK if back else ''
+    bk='<a class="back" href="index.html">%s Back to home</a>'%BACK if back else ''
     return '''<section class="phead"><div class="wrap phead__in"><div>%s<p class="eyebrow">%s</p><h1>%s</h1><p class="lead">%s</p></div>%s</div></section>'''%(bk,eyebrow,h1,lead,b)
 
 def tiles(items):
@@ -86,7 +86,7 @@ hub='''<section class="hero"><div class="wrap hero__in">
 <div class="sectionhead"><h2>How will you get here?</h2><p>Compare your options and plan your next trip.</p></div>
 <div class="cards3">
 <article class="card mode"><span class="badge" data-badge="shuttle" data-size="48"></span><h3>Public transit &amp; shuttles</h3><p>Explore shuttle routes and public transit connections to campus.</p><a href="transit.html">View transit options %s</a></article>
-<article class="card mode"><span class="badge" data-badge="bike" data-size="48"></span><h3>Biking</h3><p>Find bike parking, nearby trails, and resources for your ride.</p><a href="biking.html">Explore biking %s</a></article>
+<article class="card mode"><span class="badge" data-badge="bike" data-size="48"></span><h3>Biking</h3><p>Find bike parking, showers, and resources for your ride.</p><a href="biking.html">Explore biking %s</a></article>
 <article class="card mode"><span class="badge" data-badge="car" data-size="48"></span><h3>Driving &amp; parking</h3><p>Find campus parking and information for your drive to Bentley.</p><a href="driving.html">Find parking %s</a></article>
 </div>
 <div class="band" style="margin-top:32px"><div><h2>Planning your visit?</h2><p>Start with the essentials for your trip.</p></div>
@@ -116,13 +116,13 @@ transit=phead('Bentley University &middot; Public transit','Shuttles','Free rout
 page('transit.html','Public transit and shuttles','Free Bentley shuttle routes, schedules, live tracking and MBTA connections to campus.',transit,'transit','detail','shuttle:Bentley shuttle,rail:Commuter rail,bus:MBTA bus 554,drive')
 
 # ---------------- Driving ----------------
-driving=phead('Bentley University &middot; Driving &amp; parking','Driving &amp; parking','Find the right lot, see permit costs, and get directions to 175 Forest Street.','car')+'''
-<div class="wrap">'''+tiles([('Visitor parking','Lot 2',None),('Resident permit','$175 / year',None),('Undergrad commuter','$100 / year',None),('Grad commuter','$75 / year',None)])+'''
+driving=phead('Bentley University &middot; Driving &amp; parking','Driving &amp; parking','Find the right lot and get directions to 175 Forest Street.','car')+'''
+<div class="wrap">'''+tiles([('Visitor parking','Lot 2',None),('Commuter parking','Lots 6, 7, 8 and 9',None),('Resident parking','Lots 11, 12, 16, 17, 19, 21<small>Also 1W (approved first-years) and 44-47</small>',None),('Faculty / Staff parking','Lots 5, 13, 18, 23, 29, 34',None)])+'''
 <div class="split split--fill">
 '''+mapcard('Show lot types and services on the map','',extra_top='<div class="selline" id="selline" aria-live="polite"></div>',map_cls='map',list_id='lotlist',list_title='View lots as a list',foot='Footprints and roads: OpenStreetMap contributors. Lot positions: Bentley campus map data. Chargers approximate.')+'''
 <div style="display:grid;gap:24px">
-<aside class="card card--top" aria-labelledby="gl-h"><div class="card__body info" style="padding-top:20px"><h2 id="gl-h" style="font-size:20px">At a glance</h2>
-<dl class="kv"><dt>Visitors</dt><dd>Park in Lot 2 only.</dd><dt>Commuters</dt><dd>Lots 6, 7, 8, and 9.</dd><dt>GPS</dt><dd>175 Forest Street, Waltham, MA 02452</dd></dl>
+<aside class="card card--top" aria-labelledby="gl-h"><div class="card__body info" style="padding-top:20px"><h2 id="gl-h" style="font-size:20px">Getting to Campus</h2>
+<dl class="kv"><dt>GPS</dt><dd>175 Forest Street, Waltham, MA 02452</dd></dl>
 <p style="margin-top:16px"><button type="button" class="btn btn--ghost btn--block" data-directions>Driving directions '''+ARROW+'''</button></p></div></aside>
 <aside class="card" aria-labelledby="pi-h"><div class="card__head"><h2 id="pi-h">Parking info</h2></div><div class="card__body info">
 <section><h3>Parking Portal</h3><p>Register your vehicle and get your e-permit at bentley.aimsparking.com. Temporary passes are sold there too.</p></section>
@@ -137,10 +137,10 @@ driving=phead('Bentley University &middot; Driving &amp; parking','Driving &amp;
 <article class="card card--top" style="padding:24px"><h3>EV Charging</h3><p style="margin-top:8px">Four ChargePoint stations, two cars each. Two are on College Drive behind the LaCava Center. The Arena station is for the Bentley community only. Sign up on ChargePoint and pay Bentley&rsquo;s base electricity rate. Park in green EV spaces only while charging.</p></article>
 <article class="card card--top" style="padding:24px"><h3>Accessibility</h3><p style="margin-top:8px">Accessible spaces need a state placard or a city temporary pass. For shuttle accommodations, email SM_Campusservices@bentley.edu.</p></article>
 </div></section></div>'''
-page('driving.html','Driving and parking','Parking lots, permit costs, EV charging, carpool spots and driving directions to Bentley University.',driving,'driving','detail','drive,carpool,ev')
+page('driving.html','Driving and parking','Parking lots, EV charging, carpool spots and driving directions to Bentley University.',driving,'driving','detail','drive,carpool,ev')
 
 # ---------------- Biking ----------------
-biking=phead('Bentley University &middot; Biking','Biking','Find bike parking, showers, repair stations, and nearby trails.','bike')+'''
+biking=phead('Bentley University &middot; Biking','Biking','Find bike parking, showers, and repair stations.','bike')+'''
 <div class="wrap">'''+tiles([('Selected location','Lindsay Hall Bike Rack','t-name'),('Location','East side of Lindsay Hall','t-where'),('Requires','Bike lock','t-req'),('Cost','$0.00','t-cost')])+'''
 <div class="split">
 '''+mapcard('Show bike amenities on the map','Select a marker to see where it is and what you need.',extra_top='<div class="legend-row" aria-hidden="true"><span><i style="background:#294567"></i>Selected location</span><span><i style="background:#f6c51b;border:2px solid #1b2a38"></i>Bike parking, showers, and Fix-It station</span></div>',list_id='bikelist',list_title='View bike locations as a list',foot='Footprints and roads: OpenStreetMap contributors. Locations come from the Bentley Biking Amenities Map.')+'''
@@ -150,11 +150,8 @@ biking=phead('Bentley University &middot; Biking','Biking','Find bike parking, s
 <section><h3>Bike Fix-It Station '''+ICO['fix']+'''</h3><p>The Dero Bike Fix-it station includes all the tools necessary to perform basic bike repairs and maintenance, from changing a flat to adjusting brakes and derailleurs. Hang the bike from the arms so the pedals and wheels spin freely. <a href="https://www.bentley.edu/offices/sustainability/take-bike" target="_blank" rel="noopener">Find Out More!<span class="sr-only"> (opens in a new tab)</span></a></p></section>
 <section><h3>If something breaks</h3><p>AAA Bicycle Roadside Assistance covers roadside repairs, and gives free rides if the bike can&rsquo;t be fixed. Bentley is a Bronze Bicycle Friendly University.</p><p style="margin-top:8px"><a class="link-arrow" href="faq.html?cat=biking">More biking questions '''+ARROW+'''</a></p></section>
 </div></aside></div>
-<section class="section" style="padding-top:40px"><div class="cards2">
-<article class="card"><div class="card__head"><h2>Waltham Wayside Trail Project</h2></div><div class="card__body" style="padding-top:20px"><p>The Waltham Wayside Trail project is under construction and will provide a clear connection to the Mass Central Rail Trail via local Waltham roads, such as Beaver Street, which is right near Bentley&rsquo;s Arena! For more information visit <a href="https://www.city.waltham.ma.us/" target="_blank" rel="noopener">Waltham&rsquo;s website<span class="sr-only"> (opens in a new tab)</span></a>.</p></div></article>
-<article class="card"><div class="card__head"><h2>Mass Central Rail Trail</h2></div><div class="card__body" style="padding-top:20px"><p>The Mass Central Rail Trail is a 104-mile biking path that runs from Northampton all the way to Boston. This trail intersects with many additional trails that not only connect dozens of local communities but also offer endless experiences and opportunities.</p></div></article>
-</div></section></div>'''
-page('biking.html','Biking','Bike racks, commuter showers, the Fix-It station and nearby trails at Bentley University.',biking,'biking','detail','bike,drive')
+</div>'''
+page('biking.html','Biking','Bike racks, commuter showers and the Fix-It station at Bentley University.',biking,'biking','detail','bike,drive')
 
 # ---------------- Campus map ----------------
 explorer=phead('Bentley University &middot; Campus map','Campus map','Find parking, EV charging, bike racks and the shuttle hub in one place.',None)+'''
@@ -183,7 +180,7 @@ page('faq.html','Transportation FAQs','Answers about Bentley shuttles, MBTA conn
 
 # ---------------- 404 ----------------
 nf='''<section class="notfound wrap"><p class="eyebrow">Page not found</p><h1>We can&rsquo;t find that page</h1><p>The link may be old or mistyped. Try one of these instead.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn" data-back>&larr; Go back</button><a class="btn btn--ghost" href="index.html">Back to Transportation</a><a class="btn btn--ghost" href="faq.html">Transportation FAQs</a><a class="btn btn--ghost" href="campus-map.html">Campus map</a></div></section>'''
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn" data-back>&larr; Go back</button><a class="btn btn--ghost" href="index.html">Back to home</a><a class="btn btn--ghost" href="faq.html">Transportation FAQs</a><a class="btn btn--ghost" href="campus-map.html">Campus map</a></div></section>'''
 page('404.html','Page not found','This page could not be found.',nf,'notfound','detail','shuttle:Shuttle or transit,bike,drive','hub')
 h=open(os.path.join(ROOT,'404.html')).read().replace('<head>','<head>\n<script>if(!/404\\.html$/.test(location.pathname))document.write(\'<base href="/">\')</script>',1);open(os.path.join(ROOT,'404.html'),'w').write(h)
 print('built')

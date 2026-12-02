@@ -425,3 +425,49 @@ details.listview .lv{padding:0 16px 16px;display:grid;grid-template-columns:repe
 .ftr nav a,.ftr__in nav a{display:inline-flex;align-items:center;min-height:24px;min-width:24px}
 .back,.link-arrow{display:inline-flex;align-items:center;min-height:24px}
 li>button:not([class]){display:inline-flex;align-items:center;min-height:24px;min-width:24px}
+
+.chips .lotsel{display:inline-flex;align-items:center;gap:8px}.chips .lotsel label{font-size:14px;font-weight:600;color:var(--navy)}.chips .lotsel select{font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid #5d646c;border-radius:4px;padding:4px 26px 4px 10px;min-height:34px}
+.chips .lotsel{flex:0 0 100%}
+/* View as a list: button-style toggle */
+details.listview{border:0;margin-top:14px}
+details.listview summary{list-style:none;justify-content:center;gap:10px;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:4px;font-size:15px;padding:10px 18px;min-height:44px}
+details.listview summary::-webkit-details-marker{display:none}
+details.listview summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details.listview[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details.listview summary:hover{background:#005f99;border-color:#005f99}
+details.listview[open] .lv{margin-top:14px;padding:16px;border:1px solid var(--hair);border-radius:var(--radius)}
+@media (prefers-reduced-motion:reduce){details.listview summary::after{transition:none}}
+details.listview summary{cursor:pointer;box-shadow:0 2px 0 #00487a;transition:background .15s,transform .1s,box-shadow .1s}
+details.listview summary::before{content:"";width:18px;height:18px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1' fill='%23fff'/%3E%3Ccircle cx='4.5' cy='12' r='1' fill='%23fff'/%3E%3Ccircle cx='4.5' cy='18' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+details.listview summary:hover{box-shadow:0 3px 0 #00487a;transform:translateY(-1px)}
+details.listview summary:active,details.listview[open] summary{box-shadow:none;transform:translateY(1px)}
+@media (prefers-reduced-motion:reduce){details.listview summary{transition:none}details.listview summary:hover{transform:none}}
+/* Collapsible environmental cost */
+.eco__toggle{background:none;border:0;padding:4px 2px;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;border-radius:4px;min-height:34px}
+.eco__toggle .eco__h{font-size:15px;font-weight:700;color:var(--navy);white-space:nowrap}
+.eco__chev{width:8px;height:8px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg) translateY(-2px);margin-left:4px;transition:transform .15s}
+.eco__toggle[aria-expanded="false"] .eco__chev{transform:rotate(-45deg)}
+.eco__toggle:hover .eco__h{text-decoration:underline}
+.eco--closed .eco__row,.eco--closed .eco__items{display:none}
+.eco--closed .eco__in{padding-block:4px}
+@media (prefers-reduced-motion:reduce){.eco__chev{transition:none}}
+.eco__chev{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid var(--navy);border-radius:50%;background:#fff;transform:none;margin-left:6px;flex:none;border-right-width:2px;border-bottom-width:2px}
+.eco__chev::before{content:"";width:7px;height:7px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg) translate(-1px,-1px);transition:transform .15s}
+.eco__toggle[aria-expanded="false"] .eco__chev{transform:none}
+.eco__toggle[aria-expanded="false"] .eco__chev::before{transform:rotate(-45deg) translate(-1px,-1px)}
+.eco__toggle:hover .eco__chev{background:var(--navy)}
+.eco__toggle:hover .eco__chev::before{border-color:#fff}
+@media (prefers-reduced-motion:reduce){.eco__chev::before{transition:none}}
+/* Popup card: scrollbar lives inside the card, corners stay clipped */
+.pop{padding:0;overflow:hidden;display:flex;flex-direction:column;max-height:calc(100% - 56px)}
+.pop__body{padding:14px 16px;overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9aa6b2 transparent}
+.pop__body::-webkit-scrollbar{width:8px}
+.pop__body::-webkit-scrollbar-track{background:transparent}
+.pop__body::-webkit-scrollbar-thumb{background:#9aa6b2;border-radius:4px;border:2px solid #fff}
+/* Dialogs: header and rounded corners stay fixed, only the body scrolls (scrollbar sits inside the card) */
+.modal{overflow:hidden}
+.modal__head{position:static}
+.modal__body{overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9aa6b2 transparent}
+.modal__body::-webkit-scrollbar{width:10px}
+.modal__body::-webkit-scrollbar-track{background:transparent}
+.modal__body::-webkit-scrollbar-thumb{background:#9aa6b2;border-radius:5px;border:2px solid #fff}

@@ -12,6 +12,7 @@
   var SW = {
     visitor: '<span class="sw" style="background:#0075be;border:2px solid #005f99"></span>',
     commuter: '<span class="sw" style="background:#fff;border:2px solid #294567"></span>',
+    general: '<span class="sw" style="background:#f6dc5a;border:2px solid #294567"></span>',
     resident: '<span class="sw" style="background:#294567;border:2px solid #294567"></span>',
     staff: '<span class="sw" style="background:#fff;border:2px dashed #294567"></span>',
     ev: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#1d7a46"/><path d="M1.500 -6L-3.500 1.500H0L-1.500 6L4 -2.500H0.700Z" fill="#fff"/></svg>',
@@ -24,8 +25,8 @@
   function group(root, masterId, ids, onChange) {
     var master = $('#' + masterId, root), kids = ids.map(function (i) { return $('#' + i, root); });
     function state() { var o = {}; kids.forEach(function (k) { o[k.id] = k.checked; }); return o; }
-    function sync() { var n = kids.filter(function (k) { return k.checked; }).length; master.checked = n === kids.length; master.indeterminate = n > 0 && n < kids.length; }
-    master.addEventListener('change', function () { kids.forEach(function (k) { k.checked = master.checked; }); master.indeterminate = false; onChange(state()); });
+    function sync() { if (!master) return; var n = kids.filter(function (k) { return k.checked; }).length; master.checked = n === kids.length; master.indeterminate = n > 0 && n < kids.length; }
+    if (master) master.addEventListener('change', function () { kids.forEach(function (k) { k.checked = master.checked; }); master.indeterminate = false; onChange(state()); });
     kids.forEach(function (k) { k.addEventListener('change', function () { sync(); onChange(state()); }); });
     sync(); return { state: state, sync: sync, kids: kids, master: master };
   }
@@ -38,7 +39,7 @@
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 90 760 444'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('aria-hidden', 'true'); host.appendChild(svg);
     svg.setAttribute('aria-hidden', 'true'); var g = document.createElementNS(NS, 'g'); svg.appendChild(g); M.drawCampus(g);
     function mk(t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); g.appendChild(n); return n; }
-    var col = { visitor: '#0075be', resident: '#294567', commuter: '#fff', staff: '#fff' };
+    var col = { visitor: '#0075be', resident: '#294567', commuter: '#fff', general: '#f6dc5a', staff: '#fff' };
     BT.lots.forEach(function (l) { if (l.x == null) return; var r = mk('rect', { x: l.x - 20, y: l.y - 11, width: 40, height: 22, rx: 5, fill: col[l.type], stroke: '#294567', 'stroke-width': 2 }); if (l.type === 'staff') r.setAttribute('stroke-dasharray', '5 3'); });
     BT.ev.forEach(function (e) { mk('circle', { cx: e.x, cy: e.y, r: 8, fill: '#1d7a46', stroke: '#fff', 'stroke-width': 2.5 }); });
     mk('circle', { cx: BT.hub.x, cy: BT.hub.y, r: 9, fill: '#f26e52', stroke: '#094c7e', 'stroke-width': 2.5 });
@@ -48,7 +49,7 @@
   function transit() {
     var host = $('#map'); if (!host) return;
     var rt = M.RT, ul = $('#chips');
-    ul.innerHTML = chip('c-all', 'Show all') + chip('c-bline', 'B-Line', { sample: sampleLine(rt.bline) }) + chip('c-harvard', 'Harvard Shuttle', { sample: sampleLine(rt.harvard) }) + chip('c-falcon', 'Waltham Falcon Flyer', { sample: sampleLine(rt.falcon) });
+    ul.innerHTML = chip('c-bline', 'B-Line', { sample: sampleLine(rt.bline) }) + chip('c-harvard', 'Harvard Shuttle', { sample: sampleLine(rt.harvard) }) + chip('c-falcon', 'Waltham Falcon Flyer', { sample: sampleLine(rt.falcon) });
     var ctl, grp;
     function apply(s) {
       var chk = { bline: s['c-bline'], harvard: s['c-harvard'], falcon: s['c-falcon'] };
@@ -72,40 +73,40 @@
   function driving() {
     var host = $('#map'); if (!host) return;
     var T = BT.lotTypes, ul = $('#chips');
-    ul.innerHTML = chip('c-all', 'Show all') + ['visitor', 'commuter', 'resident', 'staff'].map(function (k) { return chip('c-' + k, T[k].label, { sample: SW[k] }); }).join('') +
-      '<li class="sep" aria-hidden="true" style="width:1px;height:24px;background:var(--hair);align-self:center;margin:0 4px"></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
+    ul.innerHTML = '<li class="lotsel"><label for="c-type">Lot type</label><select id="c-type"><option value="">Select a type</option>' + ['visitor', 'commuter', 'general', 'resident', 'staff'].map(function (k) { return '<option value="' + k + '">' + esc(T[k].label) + '</option>'; }).join('') + '<option value="all">All lot types</option></select></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
+    $('#empty [role=status]').textContent = 'Select a lot type or check a layer to see it on the map.';
     var cm, grp, sel = $('#selline');
     function setSelText(type, d) {
-      if (!type) { sel.innerHTML = '<span class="hint">Check a lot type to overlay it on the map. Select a lot or charger to see details.</span>'; return; }
+      if (!type) { sel.innerHTML = '<span class="hint">Select a lot type to overlay it on the map. Select a lot or charger to see details.</span>'; return; }
       if (type === 'lot') sel.innerHTML = '<b>Lot ' + d.n + '</b> · ' + T[d.type].label + (d.carpool ? ' · Carpool spot' : '');
       else if (type === 'acc') sel.innerHTML = '<b>Accessible parking</b> · ' + esc(d.name);
       else sel.innerHTML = '<b>EV charging</b> · ' + esc(d.name);
     }
     function apply() {
-      var s = grp.state(), ev = $('#c-ev').checked, ac = $('#c-acc').checked, cp = $('#c-carpool').checked;
+      var lt = $('#c-type').value, ev = $('#c-ev').checked, ac = $('#c-acc').checked, cp = $('#c-carpool').checked;
       if (cm) {
-        cm.showWhere(function (it) { return it.type === 'lot' ? s['c-' + it.data.type] : it.type === 'acc' ? ac : ev; });
+        cm.showWhere(function (it) { return it.type === 'lot' ? (lt === 'all' || (lt !== '' && it.data.type === lt)) : it.type === 'acc' ? ac : ev; });
         cm.showCarpool(cp);
         var n = cm.count(function (it) { return it.type === 'lot'; }), e = cm.count(function (it) { return it.type === 'ev'; }), a = cm.count(function (it) { return it.type === 'acc'; });
         status('Showing ' + plural(n, 'parking lot') + (ev ? ', ' + plural(e, 'EV charging station') : '') + (ac ? ', ' + plural(a, 'accessible parking area') : '') + '.');
         var none = !n && !ev && !ac; $('#empty').hidden = !none;
       }
     }
-    grp = group(document, 'c-all', ['c-visitor', 'c-commuter', 'c-resident', 'c-staff'], apply);
-    $('#c-ev').addEventListener('change', apply); $('#c-acc').addEventListener('change', apply); $('#c-carpool').addEventListener('change', apply);
+    grp = group(document, 'c-none', ['c-ev', 'c-acc', 'c-carpool'], apply);
+    $('#c-type').addEventListener('change', apply);
     setSelText(null);
     C.mapLoad(host, function () {
       cm = M.CampusMap(host, { label: 'Campus parking map', trails: false, onSelect: setSelText });
       apply();
       var want = new URLSearchParams(location.search).get('lot');
-      if (want === 'visitor') { cm.select('L2', { pan: true, zoom: 1.4 }); }
+      if (want === 'visitor') { $('#c-type').value = 'visitor'; apply(); cm.select('L2', { pan: true, zoom: 1.4 }); }
     }, { listId: 'lotlist' });
     /* list */
     var lv = $('#lotlist .lv');
     lv.innerHTML = Object.keys(T).map(function (k) { return '<div><h4>' + T[k].label + '</h4><ul>' + BT.lots.filter(function (l) { return l.type === k; }).map(function (l) { return '<li><button type="button" data-lot="' + l.id + '">Lot ' + l.n + '</button>' + (l.carpool ? ' (carpool)' : '') + '</li>'; }).join('') + '</ul></div>'; }).join('') +
       '<div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li><button type="button" data-lot="' + e.id + '">' + esc(e.name) + '</button></li>'; }).join('') + '</ul></div>' +
       '<div><h4>Accessible parking</h4><ul>' + BT.acc.map(function (a) { return '<li><button type="button" data-lot="' + a.id + '">' + esc(a.name) + '</button></li>'; }).join('') + '</ul></div>';
-    lv.addEventListener('click', function (e) { var b = e.target.closest('[data-lot]'); if (!b || !cm) return; var id = b.getAttribute('data-lot'), it = cm.items[id]; if (it.g.getAttribute('display') === 'none') { var k = it.type === 'ev' ? 'c-ev' : it.type === 'acc' ? 'c-acc' : 'c-' + it.data.type; var inp = $('#' + k); inp.checked = true; inp.dispatchEvent(new Event('change')); } cm.select(id, { pan: true }); host.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    lv.addEventListener('click', function (e) { var b = e.target.closest('[data-lot]'); if (!b || !cm) return; var id = b.getAttribute('data-lot'), it = cm.items[id]; if (it.g.getAttribute('display') === 'none') { if (it.type === 'lot') { var sel = $('#c-type'); sel.value = 'all'; sel.dispatchEvent(new Event('change')); } else { var inp = $('#' + (it.type === 'ev' ? 'c-ev' : 'c-acc')); inp.checked = true; inp.dispatchEvent(new Event('change')); } } cm.select(id, { pan: true }); host.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
 
     /* directions pop-up */
     var D = BT.directions;
@@ -129,18 +130,18 @@
   function biking() {
     var host = $('#map'); if (!host) return;
     var K = BT.bikeKinds, ul = $('#chips');
-    ul.innerHTML = chip('c-all', 'Show all') + chip('c-rack', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Commuter showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit }) + chip('c-trails', 'Bike trails', { sample: SW.trail });
+    ul.innerHTML = chip('c-rack', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Commuter showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit });
     var cm, grp;
     function tiles(d) {
       var k = K[d.kind]; $('#t-name').textContent = d.name; $('#t-where').textContent = d.where; $('#t-req').textContent = k.requires; $('#t-cost').textContent = k.cost;
     }
     function apply(s) {
-      if (!cm) return; cm.showWhere(function (it) { return s['c-' + it.data.kind]; }); cm.showLayer('trails', s['c-trails']);
-      var n = cm.count(function () { return true; }); status('Showing ' + plural(n, 'bike location') + (s['c-trails'] ? ' and bike trails' : '') + '.'); $('#empty').hidden = n > 0 || !!s['c-trails'];
+      if (!cm) return; cm.showWhere(function (it) { return s['c-' + it.data.kind]; });
+      var n = cm.count(function () { return true; }); status('Showing ' + plural(n, 'bike location') + '.'); $('#empty').hidden = n > 0;
     }
-    grp = group(document, 'c-all', ['c-rack', 'c-shower', 'c-fixit', 'c-trails'], apply);
+    grp = group(document, 'c-all', ['c-rack', 'c-shower', 'c-fixit'], apply);
     C.mapLoad(host, function () {
-      cm = M.CampusMap(host, { label: 'Bike amenities map', lots: false, ev: false, acc: false, bike: true, onSelect: function (t, d) { if (t === 'bike') tiles(d); } });
+      cm = M.CampusMap(host, { label: 'Bike amenities map', trails: false, lots: false, ev: false, acc: false, bike: true, onSelect: function (t, d) { if (t === 'bike') tiles(d); } });
       cm.pz.onClose = function () { };
       apply(grp.state()); cm.setSel('rack-lindsay');
     }, { listId: 'bikelist' });
@@ -150,23 +151,22 @@
   }
 
   /* ---------- Campus explorer ---------- */
-  SW.trail = '<svg width="30" height="10" aria-hidden="true"><line x1="2" y1="5" x2="28" y2="5" stroke="#0b7f74" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"/></svg>';
   SW.hub = '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.500" fill="#094c7e"/><circle r="8" fill="#f26e52"/><rect x="-4" y="-4.500" width="8" height="8" rx="2" fill="#fff"/></svg>';
   window.BT_SW = SW;
   function explorer() {
     var host = $('#map'); if (!host) return;
     var ul = $('#chips');
-    ul.innerHTML = chip('c-all', 'Show all') + chip('c-lots', 'Parking lots', { sample: SW.commuter }) + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool }) + chip('c-bike', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit }) + chip('c-trails', 'Bike trails', { sample: SW.trail }) + chip('c-hub', 'Shuttle hub', { sample: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.500" fill="#094c7e"/><circle r="8" fill="#f26e52"/><rect x="-4" y="-4.500" width="8" height="8" rx="2" fill="#fff"/></svg>' });
-    var cm, grp, ids = ['c-lots', 'c-ev', 'c-acc', 'c-carpool', 'c-bike', 'c-shower', 'c-fixit', 'c-trails', 'c-hub'];
+    ul.innerHTML = chip('c-all', 'Show all') + chip('c-lots', 'Parking lots', { sample: SW.commuter }) + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool }) + chip('c-bike', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit }) + chip('c-hub', 'Shuttle hub', { sample: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.500" fill="#094c7e"/><circle r="8" fill="#f26e52"/><rect x="-4" y="-4.500" width="8" height="8" rx="2" fill="#fff"/></svg>' });
+    var cm, grp, ids = ['c-lots', 'c-ev', 'c-acc', 'c-carpool', 'c-bike', 'c-shower', 'c-fixit', 'c-hub'];
     function apply(s) {
       if (!cm) return;
       cm.showWhere(function (it) { if (it.type === 'lot') return s['c-lots']; if (it.type === 'ev') return s['c-ev']; if (it.type === 'acc') return s['c-acc']; if (it.type === 'hub') return s['c-hub']; if (it.type === 'bike') return s['c-' + it.data.kind]; return true; });
-      cm.showLayer('trails', s['c-trails']);
+     
       cm.showCarpool(s['c-carpool'] && s['c-lots']);
-      var n = cm.count(function () { return true; }); status('Showing ' + plural(n, 'place') + (s['c-trails'] ? ' and bike trails' : '') + ' on the map.'); $('#empty').hidden = n > 0 || !!s['c-trails'];
+      var n = cm.count(function () { return true; }); status('Showing ' + plural(n, 'place') + ' on the map.'); $('#empty').hidden = n > 0;
     }
     grp = group(document, 'c-all', ids, apply);
-    C.mapLoad(host, function () { cm = M.CampusMap(host, { label: 'Campus map', bike: true, hub: true, onSelect: function () { } }); apply(grp.state()); }, { listId: 'findlist' });
+    C.mapLoad(host, function () { cm = M.CampusMap(host, { label: 'Campus map', trails: false, bike: true, hub: true, onSelect: function () { } }); apply(grp.state()); }, { listId: 'findlist' });
     /* find a place */
     var all = [];
     BT.lots.forEach(function (l) { if (l.x != null) all.push({ id: l.id, label: 'Lot ' + l.n + ' (' + BT.lotTypes[l.type].label + ')', type: 'lot' }); });

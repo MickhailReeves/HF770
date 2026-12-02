@@ -98,7 +98,7 @@
     api.pop = function (html, opener) {
       api.closePop(true); popOpener = opener || null;
       pop = document.createElement('div'); pop.className = 'pop'; pop.setAttribute('role', 'region'); pop.setAttribute('aria-label', 'Selected location'); pop.setAttribute('aria-live', 'polite');
-      pop.innerHTML = html + '<button type="button" class="pop__x" aria-label="Close details">×</button>'; host.appendChild(pop);
+      pop.innerHTML = '<div class="pop__body">' + html + '</div><button type="button" class="pop__x" aria-label="Close details">×</button>'; host.appendChild(pop);
       pop.querySelector('.pop__x').addEventListener('click', function () { api.closePop(); });
       pop.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); api.closePop(); } });
       var hd = pop.querySelector('h3'); if (hd) pop.setAttribute('aria-label', hd.textContent.trim());
@@ -221,7 +221,7 @@
       var g = pinShell(layers.lots, l.x, l.y, lab, function () { select(l.id); }, false, 0.78);
       g.setAttribute('data-type', l.type);
       var halo = el('rect', { x: -w / 2 - 5, y: -h / 2 - 5, width: w + 10, height: h + 10, rx: 11, fill: 'none', stroke: '#f26e52', 'stroke-width': 4, display: 'none' }, g);
-      var fill = l.type === 'visitor' ? BLUE : l.type === 'resident' ? NAVY : '#fff', tc = (l.type === 'visitor' || l.type === 'resident') ? '#fff' : NAVY;
+      var fill = l.type === 'visitor' ? BLUE : l.type === 'resident' ? NAVY : l.type === 'general' ? '#f6dc5a' : '#fff', tc = (l.type === 'visitor' || l.type === 'resident') ? '#fff' : NAVY;
       var r = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, fill: fill, stroke: l.type === 'visitor' ? '#005f99' : NAVY, 'stroke-width': 2.5, 'stroke-dasharray': l.type === 'staff' ? '7 5' : null }, g);
       text(g, 0, 6, (l.n.length > 3 ? 'L' : 'L') + l.n, { size: 17, weight: 700, fill: tc });
       focusRect(g, w, h);
@@ -262,7 +262,7 @@
     var lg = document.createElement('div'); lg.className = 'map__legend'; lg.setAttribute('role', 'group'); lg.setAttribute('aria-label', 'Map key');
     var SWt = window.BT_SW || {}, LT = BT.lotTypes, rows = [];
     function row(sw, label) { rows.push('<li><span class="k">' + sw + '</span>' + label + '</li>'); }
-    if (o.lots !== false) ['visitor', 'commuter', 'resident', 'staff'].forEach(function (k) { row(SWt[k] || '', LT[k].label); });
+    if (o.lots !== false) ['visitor', 'commuter', 'general', 'resident', 'staff'].forEach(function (k) { row(SWt[k] || '', LT[k].label); });
     if (o.lots !== false) row(SWt.carpool || '', 'Carpool spot');
     if (o.ev !== false) row(SWt.ev || '', 'EV charging');
     if (o.acc !== false) row(SWt.acc || '', 'Accessible parking');

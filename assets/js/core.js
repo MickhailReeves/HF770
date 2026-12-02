@@ -67,8 +67,8 @@
       '<button type="button" class="hdr__search" data-open="search">' + I.search + '<span>Search</span></button></div></div></header>' +
       '<nav class="nav" aria-label="Transportation sections"><div class="wrap nav__in"><a class="nav__title" href="index.html">Transportation</a><ul class="nav__list">' + nav + '</ul></div></nav>' +
       '<section class="eco" aria-label="Estimated environmental cost"><div class="wrap eco__in">' +
-      '<div class="eco__lead"><div class="eco__title">' + I.leaf + '<p class="eco__h">Estimated environmental cost</p></div>' +
-      '<div class="eco__row"><label class="eco__len">Trip <select id="eco-len" aria-label="Trip length in miles">' + BT.eco.lengths.map(function (l) { return '<option value="' + l + '">' + l + ' miles one way</option>'; }).join('') + '</select></label>' +
+      '<div class="eco__lead"><button type="button" class="eco__title eco__toggle" id="eco-toggle" aria-expanded="true" aria-controls="eco-row eco-items">' + I.leaf + '<span class="eco__h">Estimated environmental cost</span><span class="eco__chev" aria-hidden="true"></span></button>' +
+      '<div class="eco__row" id="eco-row"><label class="eco__len">Trip <select id="eco-len" aria-label="Trip length in miles">' + BT.eco.lengths.map(function (l) { return '<option value="' + l + '">' + l + ' miles one way</option>'; }).join('') + '</select></label>' +
       '<button type="button" class="eco__more" data-open="eco">How we estimate</button></div></div>' +
       '<div class="eco__items" id="eco-items" aria-live="polite"></div></div></section>';
   }
@@ -97,13 +97,14 @@
   function renderEco() {
     var host = $('#eco-items'); if (!host) return;
     var len = ecoLen(); var cfg = ecoConfig();
-    var html = '', hasDrive = false;
-    cfg.forEach(function (c, i) {
+    var pg = document.body.getAttribute('data-page'), html = '';
+    var hero = pg === 'transit' || pg === 'biking' ? cfg.filter(function (c) { return c.split(':')[0] !== 'drive'; })[0] : null;
+    html += ecoItem('drive', 'Driving alone', len, pg === 'driving');
+    cfg.forEach(function (c) {
       var p = c.split(':'), key = p[0], label = p[1] || BT.eco.modes[key].label;
-      if (key === 'drive') hasDrive = true;
-      html += ecoItem(key, label, len, i === 0 && cfg.length > 1 && key !== 'drive');
+      if (key === 'drive') return;
+      html += ecoItem(key, label, len, c === hero);
     });
-    if (!hasDrive) html += ecoItem('drive', 'Driving alone', len, false);
     host.innerHTML = html;
     var sel = $('#eco-len'); if (sel) sel.value = String(len);
   }
@@ -199,7 +200,7 @@
 
   function pageError() {
     return '<div class="wrap pagerr"><div class="state" role="alert">' + I.warn + '<div><h3>We couldn’t load this page</h3><p>Something went wrong on our end, and your trip details are safe. Check your connection and try again. If it keeps happening, call 781-891-2000.</p>' +
-      '<div class="state__act"><button type="button" class="btn" id="pe-retry">Try again</button><a class="btn btn--ghost" href="index.html">Back to Transportation</a></div></div></div></div>';
+      '<div class="state__act"><button type="button" class="btn" id="pe-retry">Try again</button><a class="btn btn--ghost" href="index.html">Back to home</a></div></div></div></div>';
   }
 
   /* ---------- Map loader with skeleton + error ---------- */
@@ -232,6 +233,12 @@
     if (top) top.innerHTML = buildTop();
     if (bot) bot.innerHTML = buildBottom();
     renderEco();
+    (function () {
+      var t = $('#eco-toggle'), sec = t && t.closest('.eco'); if (!t) return;
+      function set(open) { t.setAttribute('aria-expanded', String(open)); sec.classList.toggle('eco--closed', !open); }
+      set(pstore('bt-eco-open') !== false);
+      t.addEventListener('click', function () { var open = t.getAttribute('aria-expanded') !== 'true'; set(open); pstore('bt-eco-open', open); });
+    })();
     var s = $('#eco-len'); if (s) s.addEventListener('change', function () { pstore('bt-len', +s.value); renderEco(); document.dispatchEvent(new CustomEvent('eco:change')); });
     var off = $('#offline-banner');
     function net() { if (off) off.hidden = !(sim.offline || navigator.onLine === false); }
