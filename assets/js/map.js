@@ -217,18 +217,18 @@
     if (o.lots !== false) BT.lots.forEach(function (l) {
       if (l.x == null) return;
       var w = 64, h = 38, t = BT.lotTypes[l.type];
-      var lab = 'L' + l.n + ', ' + t.label + (l.carpool ? ', ' + l.carpool + ' carpool spot' + (l.carpool > 1 ? 's' : '') : '');
+      var lab = (l.title || 'L' + l.n) + ', ' + t.label + (l.carpool ? ', ' + l.carpool + ' carpool spot' + (l.carpool > 1 ? 's' : '') : '');
       var g = pinShell(layers.lots, l.x, l.y, lab, function () { select(l.id); }, false, 0.78);
       g.setAttribute('data-type', l.type);
       var halo = el('rect', { x: -w / 2 - 5, y: -h / 2 - 5, width: w + 10, height: h + 10, rx: 11, fill: 'none', stroke: '#f26e52', 'stroke-width': 4, display: 'none' }, g);
-      var fill = l.type === 'visitor' ? BLUE : l.type === 'resident' ? NAVY : l.type === 'general' ? '#f6dc5a' : '#fff', tc = (l.type === 'visitor' || l.type === 'resident') ? '#fff' : NAVY;
+      var fill = l.type === 'visitor' ? BLUE : l.type === 'resident' ? NAVY : l.type === 'general' ? '#f6dc5a' : l.type === 'service' ? '#dfe3e8' : '#fff', tc = (l.type === 'visitor' || l.type === 'resident') ? '#fff' : NAVY;
       var r = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 7, fill: fill, stroke: l.type === 'visitor' ? '#005f99' : NAVY, 'stroke-width': 2.5, 'stroke-dasharray': l.type === 'staff' ? '7 5' : null }, g);
-      text(g, 0, 6, (l.n.length > 3 ? 'L' : 'L') + l.n, { size: 17, weight: 700, fill: tc });
+      text(g, 0, l.tag ? 5 : 6, l.tag || 'L' + l.n, { size: l.tag ? 14 : 17, weight: 700, fill: tc });
       focusRect(g, w, h);
       if (l.type === 'visitor') { var vb = el('g', { transform: g.getAttribute('transform') + ' translate(' + (w / 2 + 62) + ' 0)', 'pointer-events': 'none', 'aria-hidden': 'true' }, layers.lots); g.__lbl = vb; el('rect', { x: -52, y: -15, width: 104, height: 30, rx: 6, fill: '#fff', stroke: NAVY, 'stroke-width': 2 }, vb); text(vb, 0, 5, 'Visitor Lot 2', { size: 14, weight: 700, fill: NAVY }); }
       if (l.carpool) { var cb = el('g', { 'class': 'cp', transform: 'translate(' + (w / 2 - 2) + ' ' + (-h / 2 + 2) + ')', 'pointer-events': 'none' }, layers.lots === g.parentNode ? g : g); el('circle', { r: 12, fill: '#c93a1f', stroke: '#fff', 'stroke-width': 2.500 }, cb); el('path', { d: 'M-4.2 -1.2a2.3 2.3 0 1 0 0.01 0M-7.6 5.4a3.4 3.4 0 0 1 6.8 0M3.6 -1.6a2 2 0 1 0 0.01 0M1.6 5.4a3 3 0 0 1 6 0', fill: 'none', stroke: '#fff', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, cb); }
       reg(l.id, 'lot', l, g, function () {
-        return '<h3>Lot ' + l.n + '</h3><p><strong>' + t.label + '</strong>' + (l.id === 'L2' ? ' (visitors)' : '') + '</p>' + (l.note ? '<p>' + C.esc(l.note) + '</p>' : '<p>No special notes. Check your permit type in the Parking Portal.</p>') + (l.carpool ? '<div class="tags"><span class="tag">Carpool spot' + (l.carpool > 1 ? 's: ' + l.carpool : '') + '</span></div>' : '');
+        return '<h3>' + C.esc(l.title || 'Lot ' + l.n) + '</h3><p><strong>' + t.label + '</strong>' + (l.id === 'L2' ? ' (visitors)' : '') + '</p>' + (l.note ? '<p>' + C.esc(l.note) + '</p>' : '<p>No special notes. Check your permit type in the Parking Portal.</p>') + (l.carpool ? '<div class="tags"><span class="tag">Carpool spot' + (l.carpool > 1 ? 's: ' + l.carpool : '') + '</span></div>' : '');
       }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
     });
     if (o.ev !== false) BT.ev.forEach(function (e) {
@@ -242,7 +242,7 @@
       var halo = el('circle', { r: 25, fill: 'none', stroke: '#f26e52', 'stroke-width': 4, display: 'none' }, g);
       el('circle', { r: 18, fill: NAVY, stroke: '#fff', 'stroke-width': 3 }, g);
       g.insertAdjacentHTML('beforeend', '<g fill="#fff" transform="scale(1.1)"><circle cx="-0.500" cy="-9" r="2.600"/><path d="M-1.500 -5.500v7h6l3 6" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.500 -2.500h5" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><path d="M-4.500 -1A6 6 0 1 0 3 8" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>'); focusRing(g, 18);
-      reg(a.id, 'acc', a, g, function () { return '<h3>Accessible parking</h3><p><strong>' + C.esc(a.name) + '</strong></p><p>A state accessible placard or a city temporary pass is required.</p><div class="tags"><span class="tag">Accessible</span></div>'; }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
+      reg(a.id, 'acc', a, g, function () { return '<h3>Accessible parking</h3><p><strong>' + C.esc(a.name) + '</strong></p><p>Valid state-issued handicapped placard or City of Waltham temporary pass required. Call 781-891-2201 for assistance.</p><div class="tags"><span class="tag">Accessible</span></div>'; }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
     });
     if (o.bike) BT.bike.forEach(function (b) {
       var g = pinShell(layers.bike, b.x, b.y, b.name + ', ' + b.where, function () { select(b.id); }, false, 0.6); g.setAttribute('data-kind', b.kind);
@@ -262,7 +262,7 @@
     var lg = document.createElement('div'); lg.className = 'map__legend'; lg.setAttribute('role', 'group'); lg.setAttribute('aria-label', 'Map key');
     var SWt = window.BT_SW || {}, LT = BT.lotTypes, rows = [];
     function row(sw, label) { rows.push('<li><span class="k">' + sw + '</span>' + label + '</li>'); }
-    if (o.lots !== false) ['visitor', 'commuter', 'general', 'resident', 'staff'].forEach(function (k) { row(SWt[k] || '', LT[k].label); });
+    if (o.lots !== false) ['visitor', 'commuter', 'general', 'resident', 'staff', 'service'].forEach(function (k) { row(SWt[k] || '', LT[k].label); });
     if (o.lots !== false) row(SWt.carpool || '', 'Carpool spot');
     if (o.ev !== false) row(SWt.ev || '', 'EV charging');
     if (o.acc !== false) row(SWt.acc || '', 'Accessible parking');

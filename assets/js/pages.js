@@ -13,6 +13,7 @@
     visitor: '<span class="sw" style="background:#0075be;border:2px solid #005f99"></span>',
     commuter: '<span class="sw" style="background:#fff;border:2px solid #294567"></span>',
     general: '<span class="sw" style="background:#f6dc5a;border:2px solid #294567"></span>',
+    service: '<span class="sw" style="background:#dfe3e8;border:2px solid #294567"></span>',
     resident: '<span class="sw" style="background:#294567;border:2px solid #294567"></span>',
     staff: '<span class="sw" style="background:#fff;border:2px dashed #294567"></span>',
     ev: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10" fill="#1d7a46"/><path d="M1.500 -6L-3.500 1.500H0L-1.500 6L4 -2.500H0.700Z" fill="#fff"/></svg>',
@@ -39,7 +40,7 @@
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 90 760 444'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.setAttribute('aria-hidden', 'true'); host.appendChild(svg);
     svg.setAttribute('aria-hidden', 'true'); var g = document.createElementNS(NS, 'g'); svg.appendChild(g); M.drawCampus(g);
     function mk(t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); g.appendChild(n); return n; }
-    var col = { visitor: '#0075be', resident: '#294567', commuter: '#fff', general: '#f6dc5a', staff: '#fff' };
+    var col = { visitor: '#0075be', resident: '#294567', commuter: '#fff', general: '#f6dc5a', staff: '#fff', service: '#dfe3e8' };
     BT.lots.forEach(function (l) { if (l.x == null) return; var r = mk('rect', { x: l.x - 20, y: l.y - 11, width: 40, height: 22, rx: 5, fill: col[l.type], stroke: '#294567', 'stroke-width': 2 }); if (l.type === 'staff') r.setAttribute('stroke-dasharray', '5 3'); });
     BT.ev.forEach(function (e) { mk('circle', { cx: e.x, cy: e.y, r: 8, fill: '#1d7a46', stroke: '#fff', 'stroke-width': 2.5 }); });
     mk('circle', { cx: BT.hub.x, cy: BT.hub.y, r: 9, fill: '#f26e52', stroke: '#094c7e', 'stroke-width': 2.5 });
@@ -73,12 +74,12 @@
   function driving() {
     var host = $('#map'); if (!host) return;
     var T = BT.lotTypes, ul = $('#chips');
-    ul.innerHTML = '<li class="lotsel"><label for="c-type">Lot type</label><select id="c-type"><option value="">Select a type</option>' + ['visitor', 'commuter', 'general', 'resident', 'staff'].map(function (k) { return '<option value="' + k + '">' + esc(T[k].label) + '</option>'; }).join('') + '<option value="all">All lot types</option></select></li><li class="lotnote" id="lotnote" role="status" hidden></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
+    ul.innerHTML = '<li class="lotsel"><label for="c-type">Lot type</label><select id="c-type"><option value="">Select a type</option>' + ['visitor', 'commuter', 'general', 'resident', 'staff', 'service'].map(function (k) { return '<option value="' + k + '">' + esc(T[k].label) + '</option>'; }).join('') + '<option value="all">All lot types</option></select></li><li class="lotnote" id="lotnote" role="status" hidden></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
     $('#empty [role=status]').textContent = 'Select a lot type or check a layer to see it on the map.';
     var cm, grp, sel = $('#selline');
     function setSelText(type, d) {
       if (!type) { sel.innerHTML = '<span class="hint">Select a lot type to overlay it on the map. Select a lot or charger to see details.</span>'; return; }
-      if (type === 'lot') sel.innerHTML = '<b>Lot ' + d.n + '</b> · ' + T[d.type].label + (d.carpool ? ' · Carpool spot' : '');
+      if (type === 'lot') sel.innerHTML = '<b>' + esc(d.title || 'Lot ' + d.n) + '</b> · ' + T[d.type].label + (d.carpool ? ' · Carpool spot' : '');
       else if (type === 'acc') sel.innerHTML = '<b>Accessible parking</b> · ' + esc(d.name);
       else sel.innerHTML = '<b>EV charging</b> · ' + esc(d.name);
     }
@@ -103,7 +104,7 @@
     }, { listId: 'lotlist' });
     /* list */
     var lv = $('#lotlist .lv');
-    lv.innerHTML = Object.keys(T).map(function (k) { return '<div><h4>' + T[k].label + '</h4><ul>' + BT.lots.filter(function (l) { return l.type === k; }).map(function (l) { return '<li><button type="button" data-lot="' + l.id + '">Lot ' + l.n + '</button>' + (l.carpool ? ' (carpool)' : '') + '</li>'; }).join('') + '</ul></div>'; }).join('') +
+    lv.innerHTML = Object.keys(T).map(function (k) { return '<div><h4>' + T[k].label + '</h4><ul>' + BT.lots.filter(function (l) { return l.type === k; }).map(function (l) { return '<li><button type="button" data-lot="' + l.id + '">' + esc(l.title || 'Lot ' + l.n) + '</button>' + (l.carpool ? ' (carpool)' : '') + '</li>'; }).join('') + '</ul></div>'; }).join('') +
       '<div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li><button type="button" data-lot="' + e.id + '">' + esc(e.name) + '</button></li>'; }).join('') + '</ul></div>' +
       '<div><h4>Accessible parking</h4><ul>' + BT.acc.map(function (a) { return '<li><button type="button" data-lot="' + a.id + '">' + esc(a.name) + '</button></li>'; }).join('') + '</ul></div>';
     lv.addEventListener('click', function (e) { var b = e.target.closest('[data-lot]'); if (!b || !cm) return; var id = b.getAttribute('data-lot'), it = cm.items[id]; if (it.g.getAttribute('display') === 'none') { if (it.type === 'lot') { var sel = $('#c-type'); sel.value = 'all'; sel.dispatchEvent(new Event('change')); } else { var inp = $('#' + (it.type === 'ev' ? 'c-ev' : 'c-acc')); inp.checked = true; inp.dispatchEvent(new Event('change')); } } cm.select(id, { pan: true }); host.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
@@ -169,7 +170,7 @@
     C.mapLoad(host, function () { cm = M.CampusMap(host, { label: 'Campus map', trails: false, bike: true, hub: true, onSelect: function () { } }); apply(grp.state()); }, { listId: 'findlist' });
     /* find a place */
     var all = [];
-    BT.lots.forEach(function (l) { if (l.x != null) all.push({ id: l.id, label: 'Lot ' + l.n + ' (' + BT.lotTypes[l.type].label + ')', type: 'lot' }); });
+    BT.lots.forEach(function (l) { if (l.x != null) all.push({ id: l.id, label: (l.title || 'Lot ' + l.n) + ' (' + BT.lotTypes[l.type].label + ')', type: 'lot' }); });
     BT.ev.forEach(function (e) { all.push({ id: e.id, label: 'EV charging: ' + e.name, type: 'ev' }); });
     BT.acc.forEach(function (a) { all.push({ id: a.id, label: a.name, type: 'acc' }); });
     BT.bike.forEach(function (b) { all.push({ id: b.id, label: b.name + ' (' + b.where + ')', type: 'bike' }); });
@@ -183,7 +184,7 @@
     }
     inp.addEventListener('input', draw);
     list.addEventListener('click', function (e) { var b = e.target.closest('[data-id]'); if (!b || !cm) return; var it = all.filter(function (a) { return a.id === b.getAttribute('data-id'); })[0]; ensureOn(it); cm.select(it.id, { pan: true, zoom: 1.8 }); });
-    $('#findlist .lv').innerHTML = '<div><h4>Parking lots</h4><ul>' + BT.lots.map(function (l) { return '<li>Lot ' + l.n + ', ' + BT.lotTypes[l.type].label + '</li>'; }).join('') + '</ul></div><div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul></div><div><h4>Bike amenities</h4><ul>' + BT.bike.map(function (b) { return '<li>' + esc(b.name) + '</li>'; }).join('') + '</ul></div>';
+    $('#findlist .lv').innerHTML = '<div><h4>Parking lots</h4><ul>' + BT.lots.map(function (l) { return '<li>' + esc(l.title || 'Lot ' + l.n) + ', ' + BT.lotTypes[l.type].label + '</li>'; }).join('') + '</ul></div><div><h4>EV charging</h4><ul>' + BT.ev.map(function (e) { return '<li>' + esc(e.name) + '</li>'; }).join('') + '</ul></div><div><h4>Bike amenities</h4><ul>' + BT.bike.map(function (b) { return '<li>' + esc(b.name) + '</li>'; }).join('') + '</ul></div>';
   }
 
   /* ---------- FAQ ---------- */
