@@ -73,7 +73,7 @@
   function driving() {
     var host = $('#map'); if (!host) return;
     var T = BT.lotTypes, ul = $('#chips');
-    ul.innerHTML = '<li class="lotsel"><label for="c-type">Lot type</label><select id="c-type"><option value="">Select a type</option>' + ['visitor', 'commuter', 'general', 'resident', 'staff'].map(function (k) { return '<option value="' + k + '">' + esc(T[k].label) + '</option>'; }).join('') + '<option value="all">All lot types</option></select></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
+    ul.innerHTML = '<li class="lotsel"><label for="c-type">Lot type</label><select id="c-type"><option value="">Select a type</option>' + ['visitor', 'commuter', 'general', 'resident', 'staff'].map(function (k) { return '<option value="' + k + '">' + esc(T[k].label) + '</option>'; }).join('') + '<option value="all">All lot types</option></select></li><li class="lotnote" id="lotnote" role="status" hidden></li>' + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool });
     $('#empty [role=status]').textContent = 'Select a lot type or check a layer to see it on the map.';
     var cm, grp, sel = $('#selline');
     function setSelText(type, d) {
@@ -83,7 +83,7 @@
       else sel.innerHTML = '<b>EV charging</b> · ' + esc(d.name);
     }
     function apply() {
-      var lt = $('#c-type').value, ev = $('#c-ev').checked, ac = $('#c-acc').checked, cp = $('#c-carpool').checked;
+      var lt = $('#c-type').value, ln = $('#lotnote'), nt = T[lt] && T[lt].note, ev = $('#c-ev').checked, ac = $('#c-acc').checked, cp = $('#c-carpool').checked; ln.hidden = !nt; ln.textContent = nt || '';
       if (cm) {
         cm.showWhere(function (it) { return it.type === 'lot' ? (lt === 'all' || (lt !== '' && it.data.type === lt)) : it.type === 'acc' ? ac : ev; });
         cm.showCarpool(cp);

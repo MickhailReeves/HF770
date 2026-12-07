@@ -117,7 +117,7 @@ page('transit.html','Public transit and shuttles','Free Bentley shuttle routes, 
 
 # ---------------- Driving ----------------
 driving=phead('Bentley University &middot; Driving &amp; parking','Driving &amp; parking','Find the right lot and get directions to 175 Forest Street.','car')+'''
-<div class="wrap">'''+tiles([('Visitor parking','Lot 2',None),('Commuter parking','Lots 6, 7, 8 and 9',None),('Resident parking','Lots 11, 12, 16, 17, 19, 21<small>Also 1W (approved first-years) and 44-47</small>',None),('Faculty / Staff parking','Lots 5, 13, 18, 23, 29, 34',None)])+'''
+<div class="wrap">'''+tiles([('Visitor parking','Lot 2<small>Overflow: Lot 1E when Lot 2 is full</small>',None),('Commuter parking','Lots 6, 7, 8 and 9',None),('Resident parking','Lots 11, 12, 16, 17, 19, 21, 31<small>Also 1W (approved first-years) and 44-47</small>',None),('Faculty / Staff parking','Lots 3, 5, 13, 18, 23, 29, 34',None)])+'''
 <div class="split split--fill">
 '''+mapcard('Show lot types and services on the map','',extra_top='<div class="selline" id="selline" aria-live="polite"></div>',map_cls='map',list_id='lotlist',list_title='View lots as a list',foot='Footprints and roads: OpenStreetMap contributors. Lot positions: Bentley campus map data. Chargers approximate.')+'''
 <div style="display:grid;gap:24px">

@@ -19,10 +19,10 @@ window.BT = (function () {
     staff: { label: 'Faculty / Staff', short: 'Faculty / Staff' }
   };
   var lots = [
-    { id: 'L1E', n: '1E', type: 'general', x: 455, y: 124, note: 'Student commuter lot.', carpool: 2 },
+    { id: 'L1E', n: '1E', type: 'visitor', x: 455, y: 124, note: 'Overflow parking for visitors and guests, near the Forest Street entrance. Lot 2 is the primary visitor lot; use Lot 1E when Lot 2 is full. First-year students with an approved parking exception must use Lot 1W, not this lot.', carpool: 2 },
     { id: 'L1W', n: '1W', type: 'resident', x: 384, y: 56, note: 'First-year residents with an approved car park here.' },
-    { id: 'L2', n: '2', type: 'visitor', x: 450, y: 180, note: 'The only lot for visitors.' },
-    { id: 'L3', n: '3', type: 'general', x: 353, y: 257, note: 'Carpool spot in the corner closest to the Rauch Administration Center.', carpool: 1 },
+    { id: 'L2', n: '2', type: 'visitor', x: 450, y: 180, note: 'The primary lot for visitors and guests. Overflow visitor parking is in Lot 1E.' },
+    { id: 'L3', n: '3', type: 'staff', x: 353, y: 257, note: 'Faculty and staff parking only, located along College Drive.', carpool: 1 },
     { id: 'L5', n: '5', type: 'staff', x: 611, y: 286, note: 'Just north of the LaCava Center. One carpool spot.', carpool: 1 },
     { id: 'L6', n: '6', type: 'commuter', x: 575, y: 197 },
     { id: 'L7', n: '7', type: 'commuter', x: 668, y: 268, note: 'Near Morison Hall. One carpool spot.', carpool: 1 },
@@ -35,12 +35,12 @@ window.BT = (function () {
     { id: 'L17', n: '17', type: 'resident', x: 241, y: 509 },
     { id: 'L18', n: '18', type: 'staff', x: 474, y: 600 },
     { id: 'L19', n: '19', type: 'resident', x: 583, y: 666 },
-    { id: 'L20', n: '20', type: 'general', x: 587, y: 741 },
+    { id: 'L20', n: '20', type: 'general', x: 587, y: 741, note: 'Parking serving Bentley Arena, used for hockey events and general arena access. Also designated for service providers and vendors.' },
     { id: 'L21', n: '21', type: 'resident', x: 96, y: 667 },
-    { id: 'L22', n: '22', type: 'general', x: 111, y: 943 },
+    { id: 'L22', n: '22', type: 'general', x: 111, y: 943, note: 'General parking near Dana Athletic Center.' },
     { id: 'L23', n: '23', type: 'staff', x: 86, y: 839 },
     { id: 'L29', n: '29', type: 'staff', x: 360, y: 598 },
-    { id: 'L31', n: '31', type: 'general', x: 421, y: 836 },
+    { id: 'L31', n: '31', type: 'resident', x: 421, y: 836, note: 'Resident student parking only. Located near the athletic facilities on South Campus.' },
     { id: 'L34', n: '34', type: 'staff', x: 80, y: 705 },
     { id: 'L44-47', n: '44-47', type: 'resident', x: null, y: null, note: 'North Campus, reached by the North Campus shuttle stop. Not shown on this map.' }
   ];
@@ -139,7 +139,7 @@ window.BT = (function () {
     { id: 'transit-rail', cat: 'transit', q: 'Where is the commuter rail stop?', a: 'The MBTA Fitchburg Line stop is about one mile from campus on Moody Street. The Waltham Falcon Flyer also stops at Carter Street, at the Waltham Commuter Rail Station. The line runs from Fitchburg to Boston’s North Station.' },
     { id: 'transit-bus', cat: 'transit', q: 'Which MBTA bus stops near campus?', a: 'Bus 554 stops on Beaver Street, between Forest Street and College Drive, and runs to Newton Corner. There you can connect to the MBTA 504 Copley Express to downtown Boston.' },
     { id: 'transit-fares', cat: 'transit', q: 'How much do MBTA fares and passes cost?', a: 'See mbta.com/fares for current fares and passes. Bentley shuttles themselves are free.' },
-    { id: 'park-visitor', cat: 'driving', q: 'Where should visitors park?', a: 'Visitors park in Lot 2 only.' },
+    { id: 'park-visitor', cat: 'driving', q: 'Where should visitors park?', a: 'Visitors park in Lot 2. Lot 1E is overflow parking for visitors and guests when Lot 2 is full.' },
     { id: 'park-gps', cat: 'driving', q: 'What address do I put in my GPS?', a: '175 Forest Street, Waltham, MA 02452. The main entrance is on Forest Street.' },
     { id: 'park-cost', cat: 'driving', q: 'How much does a parking permit cost?', a: 'Resident permits are $175 per year, undergraduate commuter permits are $100 per year, and graduate commuter permits are $75 per year. Commuters park in Lots 6, 7, 8 and 9.' },
     { id: 'park-register', cat: 'driving', q: 'How do I register my vehicle?', a: 'Use the Parking Portal at bentley.aimsparking.com to register your vehicle and get your e-permit. Temporary passes are sold there too.' },

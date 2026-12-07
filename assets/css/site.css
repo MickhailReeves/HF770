@@ -471,3 +471,5 @@ details.listview summary:active,details.listview[open] summary{box-shadow:none;t
 .modal__body::-webkit-scrollbar{width:10px}
 .modal__body::-webkit-scrollbar-track{background:transparent}
 .modal__body::-webkit-scrollbar-thumb{background:#9aa6b2;border-radius:5px;border:2px solid #fff}
+.chips .lotnote{flex:0 0 100%;font-size:14px;margin:-2px 0 2px}
+.chips .lotnote[hidden]{display:none}
