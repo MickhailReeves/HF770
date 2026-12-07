@@ -43,7 +43,9 @@
   var sim = store('bt-sim') || { map: false, page: false, offline: false };
   (function () {
     var q = new URLSearchParams(location.search).get('sim');
-    if (q) { q.split(',').forEach(function (k) { if (k in sim) sim[k] = true; }); store('bt-sim', sim); }
+    if (q) { var k0 = q.split(',').filter(function (k) { return k in sim; })[0]; if (k0) { Object.keys(sim).forEach(function (k) { sim[k] = k === k0; }); store('bt-sim', sim); } }
+    var on = Object.keys(sim).filter(function (k) { return sim[k]; });
+    if (on.length > 1) { on.slice(1).forEach(function (k) { sim[k] = false; }); store('bt-sim', sim); }
   })();
   function setSim(k, v) { sim[k] = v; store('bt-sim', sim); }
 
@@ -260,7 +262,14 @@
         var k = sm.getAttribute('data-sim');
         if (k === 'replay') { location.reload(); }
         else if (k === '404') { location.href = '404.html?from=' + encodeURIComponent((location.pathname.split('/').pop() || 'index.html') + location.search); }
-        else { var v = !sim[k]; setSim(k, v); sm.setAttribute('aria-pressed', String(v)); if (k === 'offline') net(); else if (k === 'page' && v) location.reload(); else if (k === 'map') document.dispatchEvent(new CustomEvent('sim:map')); }
+        else {
+          var v = !sim[k], cleared = [];
+          if (v) { Object.keys(sim).forEach(function (o) { if (o !== k && sim[o]) { sim[o] = false; cleared.push(o); var ob = $('[data-sim="' + o + '"]'); if (ob) ob.setAttribute('aria-pressed', 'false'); } }); }
+          setSim(k, v); sm.setAttribute('aria-pressed', String(v));
+          if (k === 'offline' || cleared.indexOf('offline') >= 0) net();
+          if (k === 'page' && v) { location.reload(); return; }
+          if (k === 'map' || cleared.indexOf('map') >= 0) document.dispatchEvent(new CustomEvent('sim:map'));
+        }
       }
     });
 
