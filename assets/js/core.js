@@ -67,7 +67,7 @@
       '<a class="logo" href="https://www.bentley.edu/" aria-label="Bentley University home"><img src="assets/img/logo.png" alt="Bentley University" width="360" height="48"></a>' +
       '<div class="hdr__links"><a href="https://www.bentley.edu/">Apply</a><a href="https://www.bentley.edu/">Visit</a><a href="https://www.bentley.edu/">Give</a>' +
       '<button type="button" class="hdr__search" data-open="search">' + I.search + '<span>Search</span></button></div></div></header>' +
-      '<nav class="nav" aria-label="Transportation sections"><div class="wrap nav__in"><a class="nav__title" href="index.html">Transportation</a><ul class="nav__list">' + nav + '</ul></div></nav>' +
+      '<nav class="nav" aria-label="Transportation sections"><div class="wrap nav__in"><span class="nav__title">Transportation</span><ul class="nav__list">' + nav + '</ul></div></nav>' +
       '<section class="eco" aria-label="Estimated environmental cost"><div class="wrap eco__in">' +
       '<div class="eco__lead"><button type="button" class="eco__title eco__toggle" id="eco-toggle" aria-expanded="true" aria-controls="eco-row eco-items">' + I.leaf + '<span class="eco__h">Estimated environmental cost</span><span class="eco__chev" aria-hidden="true"></span></button>' +
       '<div class="eco__row" id="eco-row"><label class="eco__len">Trip <select id="eco-len" aria-label="Trip length in miles">' + BT.eco.lengths.map(function (l) { return '<option value="' + l + '">' + l + ' miles one way</option>'; }).join('') + '</select></label>' +

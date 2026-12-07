@@ -135,7 +135,14 @@ window.BT = (function () {
     { id: 'shuttle-free', cat: 'shuttles', q: 'Are the shuttles free?', a: 'Yes. All Bentley shuttles are free. If you keep traveling from Waverley Square or Harvard Square, bring a CharlieCard or cash for the next leg.' },
     { id: 'shuttle-id', cat: 'shuttles', q: 'Do I need my Bentley ID to ride?', a: 'Yes. Show your Bentley ID when you board any Bentley shuttle. You can bring a guest, who must also show a valid ID. You are responsible for your guest’s behavior.' },
     { id: 'shuttle-where', cat: 'shuttles', q: 'Where do I catch a shuttle?', a: 'You can catch all three lines (B-Line, Harvard Shuttle and Waltham Falcon Flyer) at the LaCava Shuttle Hub.' },
-    { id: 'shuttle-hours', cat: 'shuttles', q: 'When do the shuttles run?', a: 'B-Line: Mon to Fri, 7:00am to 11:00pm, about every 25 minutes, no weekend service. Harvard Shuttle: Mon to Thu, 7:00am to 11:00pm; Fri, 7:00am to 1:00am; Sat, 10:30am to 1:00am; Sun, 10:30am to 10:00pm. Waltham Falcon Flyer: Mon to Thu, 7:15am to 10:53pm; Fri, 7:15am to 11:38pm; Sat, 10:45am to 11:47pm; Sun, 10:45am to 10:17pm. All departure times are approximate, so check TrackMyShuttle.' },
+    { id: 'shuttle-hours', cat: 'shuttles', q: 'When do the shuttles run?', a: 'B-Line: Mon to Fri, 7:00am to 11:00pm, about every 25 minutes, no weekend service. Harvard Shuttle: Mon to Thu, 7:00am to 11:00pm; Fri, 7:00am to 1:00am; Sat, 10:30am to 1:00am; Sun, 10:30am to 10:00pm. Waltham Falcon Flyer: Mon to Thu, 7:15am to 10:53pm; Fri, 7:15am to 11:38pm; Sat, 10:45am to 11:47pm; Sun, 10:45am to 10:17pm. All departure times are approximate, so check TrackMyShuttle.',
+      rich: [
+        { h: 'B-Line', items: ['Mon to Fri, 7:00am to 11:00pm', 'About every 25 minutes', 'No weekend service'] },
+        { h: 'Harvard Shuttle', items: ['Mon to Thu, 7:00am to 11:00pm', 'Fri, 7:00am to 1:00am', 'Sat, 10:30am to 1:00am', 'Sun, 10:30am to 10:00pm'] },
+        { h: 'Waltham Falcon Flyer', items: ['Mon to Thu, 7:15am to 10:53pm', 'Fri, 7:15am to 11:38pm', 'Sat, 10:45am to 11:47pm', 'Sun, 10:45am to 10:17pm'] }
+      ],
+      foot: 'All departure times are approximate, so check TrackMyShuttle.'
+    },
     { id: 'shuttle-track', cat: 'shuttles', q: 'How do I track a shuttle in real time?', a: 'Open the TrackMyShuttle Rider App (iPhone, iPad and Android) and enter Tracking ID: Bentley, or go to trackmyshuttle.com/bentley. Service alerts and feedback are in both.' },
     { id: 'shuttle-rules', cat: 'shuttles', q: 'What are the rules on board?', a: 'No standing, no smoking, and no alcohol, food or drink. Arrive at the stop at least 5 minutes before the time shown on TrackMyShuttle.' },
     { id: 'shuttle-weather', cat: 'shuttles', q: 'What happens in bad weather?', a: 'The Bentley community gets an email about schedule changes, and the changes are also posted on TrackMyShuttle.' },

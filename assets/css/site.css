@@ -3,8 +3,8 @@
   --navy:#294567; --blue:#0075be; --blue-ink:#00619f; --body:#243747; --muted:#52677a;
   --light:#edf2f4; --border:#b3c4cc; --hair:#d5e0e6; --sel:#e6f1f8; --white:#fff;
   --coral:#f26e52; --ring:#094c7e; --label:#094a7b;
-  --route-b:#c9501a; --route-h:#18868c; --route-f:#6f8a0e;
-  --yellow:#f6c51b; --ok:#1d7a46; --warn:#8a5a00; --err:#b3261e; --err-bg:#fdecea;
+  --route-b:#c9501a; --route-h:#18868c; --route-f:#587207;
+  --yellow:#9c6500; --ok:#1d7a46; --warn:#8a5a00; --err:#b3261e; --err-bg:#fdecea;
   --pad:clamp(20px,4.6vw,96px);
   --radius:6px;
   --font:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
@@ -473,3 +473,15 @@ details.listview summary:active,details.listview[open] summary{box-shadow:none;t
 .modal__body::-webkit-scrollbar-thumb{background:#9aa6b2;border-radius:5px;border:2px solid #fff}
 .chips .lotnote{flex:0 0 100%;font-size:14px;margin:-2px 0 2px}
 .chips .lotnote[hidden]{display:none}
+
+/* feedback 12/7: bulleted shuttle hours, even list spacing, nav title hover */
+.acc__rich{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px;margin-top:2px}
+.acc__rich h4{font-size:15px;color:var(--navy);margin:0}
+.acc__g{margin-top:12px}
+.acc__rich ul{margin:6px 0 0;padding-left:20px}
+.acc__rich li{margin:4px 0;line-height:1.5}
+.acc__foot{margin-top:14px;font-size:14px;color:var(--muted)}
+.lv{align-items:start}
+.lv li{margin:6px 0;line-height:1.4}
+details.listview .lv{grid-auto-flow:row dense}
+@media (min-width:900px){details.listview .lv .lv-wide{grid-column:span 2}}

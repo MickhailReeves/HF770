@@ -247,10 +247,10 @@
     if (o.bike) BT.bike.forEach(function (b) {
       var g = pinShell(layers.bike, b.x, b.y, b.name + ', ' + b.where, function () { select(b.id); }, false, 0.6); g.setAttribute('data-kind', b.kind);
       var halo = el('circle', { r: 28, fill: 'none', stroke: '#f26e52', 'stroke-width': 4, display: 'none' }, g);
-      var disc = el('circle', { r: 20, fill: '#f6c51b', stroke: INK, 'stroke-width': 2.500 }, g);
-      var gl = el('g', {}, g); gl.innerHTML = GLYPH[b.kind === 'rack' ? 'bike' : b.kind](INK); focusRing(g, 20);
+      var disc = el('circle', { r: 20, fill: '#9c6500', stroke: INK, 'stroke-width': 2.500 }, g);
+      var gl = el('g', {}, g); gl.innerHTML = GLYPH[b.kind === 'rack' ? 'bike' : b.kind]('#fff'); focusRing(g, 20);
       reg(b.id, 'bike', b, g, function () { var k = BT.bikeKinds[b.kind]; return '<h3>' + C.esc(b.name) + '</h3><p>' + C.esc(b.where) + '</p><div class="tags"><span class="tag">' + k.label.replace(/s$/, '') + '</span><span class="tag">Free</span></div>'; },
-        function (p) { g.setAttribute('aria-pressed', String(p)); disc.setAttribute('fill', p ? NAVY : '#f6c51b'); disc.setAttribute('stroke', p ? '#fff' : INK); gl.innerHTML = GLYPH[b.kind === 'rack' ? 'bike' : b.kind](p ? '#fff' : INK); halo.setAttribute('display', p ? 'block' : 'none'); });
+        function (p) { g.setAttribute('aria-pressed', String(p)); disc.setAttribute('fill', p ? NAVY : '#9c6500'); disc.setAttribute('stroke', p ? '#fff' : INK); gl.innerHTML = GLYPH[b.kind === 'rack' ? 'bike' : b.kind]('#fff'); halo.setAttribute('display', p ? 'block' : 'none'); });
     });
     if (o.hub) {
       var hd = BT.hub;
@@ -285,7 +285,7 @@
   var RT = {
     bline: { name: 'B-Line', col: '#c9501a', dash: '16 7', key: 'bline' },
     harvard: { name: 'Harvard Shuttle', col: '#18868c', dash: '3 8', key: 'harvard' },
-    falcon: { name: 'Waltham Falcon Flyer', col: '#6f8a0e', dash: '16 6 3 6', key: 'falcon' }
+    falcon: { name: 'Waltham Falcon Flyer', col: '#587207', dash: '16 6 3 6', key: 'falcon' }
   };
   var NOTES = {
     'Waverley Square': 'Continue to Harvard Square, Cambridge, for the MBTA Red Line to downtown Boston. Bring a CharlieCard or cash.',
