@@ -285,7 +285,7 @@
   var RT = {
     bline: { name: 'B-Line', col: '#c9501a', dash: '16 7', key: 'bline' },
     harvard: { name: 'Harvard Shuttle', col: '#18868c', dash: '3 8', key: 'harvard' },
-    falcon: { name: 'Waltham Falcon Flyer', col: '#587207', dash: '16 6 3 6', key: 'falcon' }
+    falcon: { name: 'Waltham Falcon Flyer', col: '#35590a', dash: '16 6 3 6', key: 'falcon' }
   };
   var NOTES = {
     'Waverley Square': 'Continue to Harvard Square, Cambridge, for the MBTA Red Line to downtown Boston. Bring a CharlieCard or cash.',

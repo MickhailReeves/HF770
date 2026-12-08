@@ -26,7 +26,7 @@
   function group(root, masterId, ids, onChange) {
     var master = $('#' + masterId, root), kids = ids.map(function (i) { return $('#' + i, root); });
     function state() { var o = {}; kids.forEach(function (k) { o[k.id] = k.checked; }); return o; }
-    function sync() { if (!master) return; var n = kids.filter(function (k) { return k.checked; }).length; master.checked = n === kids.length; master.indeterminate = n > 0 && n < kids.length; }
+    function sync() { if (!master) return; var n = kids.filter(function (k) { return k.checked; }).length; master.checked = n === kids.length; master.indeterminate = false; }
     if (master) master.addEventListener('change', function () { kids.forEach(function (k) { k.checked = master.checked; }); master.indeterminate = false; onChange(state()); });
     kids.forEach(function (k) { k.addEventListener('change', function () { sync(); onChange(state()); }); });
     sync(); return { state: state, sync: sync, kids: kids, master: master };

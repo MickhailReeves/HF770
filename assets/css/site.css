@@ -3,7 +3,7 @@
   --navy:#294567; --blue:#0075be; --blue-ink:#00619f; --body:#243747; --muted:#52677a;
   --light:#edf2f4; --border:#b3c4cc; --hair:#d5e0e6; --sel:#e6f1f8; --white:#fff;
   --coral:#f26e52; --ring:#094c7e; --label:#094a7b;
-  --route-b:#c9501a; --route-h:#18868c; --route-f:#587207;
+  --route-b:#c9501a; --route-h:#18868c; --route-f:#35590a;
   --yellow:#9c6500; --ok:#1d7a46; --warn:#8a5a00; --err:#b3261e; --err-bg:#fdecea;
   --pad:clamp(20px,4.6vw,96px);
   --radius:6px;
@@ -485,3 +485,14 @@ details.listview summary:active,details.listview[open] summary{box-shadow:none;t
 .lv li{margin:6px 0;line-height:1.4}
 details.listview .lv{grid-auto-flow:row dense}
 @media (min-width:900px){details.listview .lv .lv-wide{grid-column:span 2}}
+/* Show all: primary control in each filter group */
+.chip:has(#c-all){margin-right:4px;padding-right:18px;border-right:1px solid var(--border)}
+#c-all+label{min-height:46px;padding:0 20px 0 16px;border:2px solid var(--navy);font-size:15px;font-weight:700;box-shadow:0 1px 2px rgba(41,69,103,.25)}
+#c-all:checked+label{background:var(--navy);color:#fff;border-color:var(--navy)}
+#c-all:checked+label .box{background:#fff;border-color:#fff}
+#c-all:checked+label .box svg{color:var(--navy)}
+#c-all:indeterminate+label{background:#fff;border-color:var(--navy)}
+#c-all:indeterminate+label .box{background:#fff;border-color:var(--muted)}
+#c-all:indeterminate+label .box .m{display:none}
+#c-all:not(:checked):not(:indeterminate)+label:hover{background:var(--sel)}
+@media (forced-colors:active){#c-all:checked+label{outline:2px solid Highlight}}
