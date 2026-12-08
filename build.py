@@ -96,7 +96,7 @@ page('index.html','Transportation','Find your route to Bentley University by shu
 
 # ---------------- Transit ----------------
 transit=phead('Bentley University &middot; Public transit','Shuttles','Free routes connecting campus, Waltham and Harvard Square. Check a route to see it on the map.','shuttle')+'''
-<div class="wrap">'''+tiles([('Hub','LaCava Shuttle Hub',None),('Requires','Bentley ID when boarding',None),('Cost','$0.00',None),('Live tracking','TrackMyShuttle, ID Bentley',None)])+'''
+<div class="wrap">'''+tiles([('Hubs','LaCava and Collins Hall',None),('Requires','Bentley ID when boarding',None),('Cost','$0.00',None),('Live tracking','TrackMyShuttle, ID Bentley',None)])+'''
 <div class="split">
 '''+mapcard('Show routes on the map','Check a route to see it on the map.',map_cls='map map--square',list_id='stoplist',list_title='View stops as a list',foot='Roads and river: OpenStreetMap contributors. Stops: Bentley campus map data and address lookups. Route lines follow roads between stops and are approximate. Departure times are approximate.')+'''
 <aside class="card" aria-labelledby="info-h"><div class="card__head"><h2 id="info-h">Shuttle info &amp; FAQs</h2></div><div class="card__body info">
@@ -154,7 +154,7 @@ biking=phead('Bentley University &middot; Biking','Biking','Find bike parking, s
 page('biking.html','Biking','Bike racks, commuter showers and the Fix-It station at Bentley University.',biking,'biking','detail','bike,drive')
 
 # ---------------- Campus map ----------------
-explorer=phead('Bentley University &middot; Campus map','Campus map','Find parking, EV charging, bike racks and the shuttle hub in one place.',None)+'''
+explorer=phead('Bentley University &middot; Campus map','Campus map','Find parking, EV charging, bike racks and the shuttle hubs in one place.',None)+'''
 <div class="wrap" style="margin-top:32px"><div class="card mapcard">
 <div class="mapcard__top">
 <div class="explore__find"><div><label for="find" style="font-weight:600;color:var(--navy);font-size:14px;display:block;margin-bottom:6px">Find a lot, charger or bike spot</label><div class="search">'''+'''<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Try &ldquo;Lot 7&rdquo; or &ldquo;Morison&rdquo;" autocomplete="off" aria-describedby="find-n"></div></div>

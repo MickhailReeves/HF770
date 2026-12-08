@@ -157,7 +157,7 @@
   function explorer() {
     var host = $('#map'); if (!host) return;
     var ul = $('#chips');
-    ul.innerHTML = chip('c-all', 'Show all') + chip('c-lots', 'Parking lots', { sample: SW.commuter }) + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool }) + chip('c-bike', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit }) + chip('c-hub', 'Shuttle hub', { sample: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.500" fill="#094c7e"/><circle r="8" fill="#f26e52"/><rect x="-4" y="-4.500" width="8" height="8" rx="2" fill="#fff"/></svg>' });
+    ul.innerHTML = chip('c-all', 'Show all') + chip('c-lots', 'Parking lots', { sample: SW.commuter }) + chip('c-ev', 'EV charging', { sample: SW.ev }) + chip('c-acc', 'Accessible parking', { sample: SW.acc }) + chip('c-carpool', 'Carpool spots', { sample: SW.carpool }) + chip('c-bike', 'Bike racks', { sample: SW.rack }) + chip('c-shower', 'Showers', { sample: SW.shower }) + chip('c-fixit', 'Fix-It station', { sample: SW.fixit }) + chip('c-hub', 'Shuttle hubs', { sample: '<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="10.500" fill="#094c7e"/><circle r="8" fill="#f26e52"/><rect x="-4" y="-4.500" width="8" height="8" rx="2" fill="#fff"/></svg>' });
     var cm, grp, ids = ['c-lots', 'c-ev', 'c-acc', 'c-carpool', 'c-bike', 'c-shower', 'c-fixit', 'c-hub'];
     function apply(s) {
       if (!cm) return;
@@ -174,7 +174,7 @@
     BT.ev.forEach(function (e) { all.push({ id: e.id, label: 'EV charging: ' + e.name, type: 'ev' }); });
     BT.acc.forEach(function (a) { all.push({ id: a.id, label: a.name, type: 'acc' }); });
     BT.bike.forEach(function (b) { all.push({ id: b.id, label: b.name + ' (' + b.where + ')', type: 'bike' }); });
-    all.push({ id: 'hub', label: 'LaCava Shuttle Hub', type: 'hub' });
+    BT.hubs.forEach(function (h) { all.push({ id: h.id, label: h.name, type: 'hub' }); });
     var inp = $('#find'), list = $('#find-r');
     function ensureOn(it) { var s = cm.items[it.id]; if (s.g.getAttribute('display') !== 'none') return; var k = it.type === 'lot' ? 'c-lots' : it.type === 'ev' ? 'c-ev' : it.type === 'acc' ? 'c-acc' : it.type === 'hub' ? 'c-hub' : 'c-' + s.data.kind; var c = $('#' + k); c.checked = true; c.dispatchEvent(new Event('change')); }
     function draw() {

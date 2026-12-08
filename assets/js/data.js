@@ -68,6 +68,7 @@ window.BT = (function () {
     { id: 'acc14', name: 'Lot 14 accessible parking', x: 342, y: 300 }
   ];
   var hub = { id: 'hub', name: 'LaCava Shuttle Hub', x: 575, y: 251 };
+  var hubs = [hub, { id: 'hub-collins', name: 'Collins Hall Shuttle Stop', x: 366, y: 510 }];
 
   /* ---------- Bike amenities (Bentley Biking Amenities Map) ---------- */
   var bike = [
@@ -134,7 +135,7 @@ window.BT = (function () {
   var faqs = [
     { id: 'shuttle-free', cat: 'shuttles', q: 'Are the shuttles free?', a: 'Yes. All Bentley shuttles are free. If you keep traveling from Waverley Square or Harvard Square, bring a CharlieCard or cash for the next leg.' },
     { id: 'shuttle-id', cat: 'shuttles', q: 'Do I need my Bentley ID to ride?', a: 'Yes. Show your Bentley ID when you board any Bentley shuttle. You can bring a guest, who must also show a valid ID. You are responsible for your guest’s behavior.' },
-    { id: 'shuttle-where', cat: 'shuttles', q: 'Where do I catch a shuttle?', a: 'You can catch all three lines (B-Line, Harvard Shuttle and Waltham Falcon Flyer) at the LaCava Shuttle Hub.' },
+    { id: 'shuttle-where', cat: 'shuttles', q: 'Where do I catch a shuttle?', a: 'You can catch all three lines (B-Line, Harvard Shuttle and Waltham Falcon Flyer) at the LaCava Shuttle Hub or at Collins Hall.' },
     { id: 'shuttle-hours', cat: 'shuttles', q: 'When do the shuttles run?', a: 'B-Line: Mon to Fri, 7:00am to 11:00pm, about every 25 minutes, no weekend service. Harvard Shuttle: Mon to Thu, 7:00am to 11:00pm; Fri, 7:00am to 1:00am; Sat, 10:30am to 1:00am; Sun, 10:30am to 10:00pm. Waltham Falcon Flyer: Mon to Thu, 7:15am to 10:53pm; Fri, 7:15am to 11:38pm; Sat, 10:45am to 11:47pm; Sun, 10:45am to 10:17pm. All departure times are approximate, so check TrackMyShuttle.',
       rich: [
         { h: 'B-Line', items: ['Mon to Fri, 7:00am to 11:00pm', 'About every 25 minutes', 'No weekend service'] },
@@ -181,5 +182,5 @@ window.BT = (function () {
     { label: 'Main line', value: '781-891-2000', href: 'tel:7818912000' }
   ];
 
-  return { campus: campus, lotTypes: lotTypes, lots: lots, ev: ev, acc: acc, hub: hub, bike: bike, bikeKinds: bikeKinds, directions: directions, eco: eco, faqs: faqs, faqCats: faqCats, contacts: contacts };
+  return { campus: campus, lotTypes: lotTypes, lots: lots, ev: ev, acc: acc, hub: hub, hubs: hubs, bike: bike, bikeKinds: bikeKinds, directions: directions, eco: eco, faqs: faqs, faqCats: faqCats, contacts: contacts };
 })();

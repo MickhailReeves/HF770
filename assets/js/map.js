@@ -252,13 +252,12 @@
       reg(b.id, 'bike', b, g, function () { var k = BT.bikeKinds[b.kind]; return '<h3>' + C.esc(b.name) + '</h3><p>' + C.esc(b.where) + '</p><div class="tags"><span class="tag">' + k.label.replace(/s$/, '') + '</span><span class="tag">Free</span></div>'; },
         function (p) { g.setAttribute('aria-pressed', String(p)); disc.setAttribute('fill', p ? NAVY : '#9c6500'); disc.setAttribute('stroke', p ? '#fff' : INK); gl.innerHTML = GLYPH[b.kind === 'rack' ? 'bike' : b.kind]('#fff'); halo.setAttribute('display', p ? 'block' : 'none'); });
     });
-    if (o.hub) {
-      var hd = BT.hub;
-      var g = pinShell(layers.hub, hd.x, hd.y, 'LaCava Shuttle Hub, catch all three shuttle lines here', function () { select('hub'); }, false, 0.64);
+    if (o.hub) BT.hubs.forEach(function (hd) {
+      var nm = hd.name, g = pinShell(layers.hub, hd.x, hd.y, nm + ', catch all three shuttle lines here', function () { select(hd.id); }, false, 0.64);
       var halo = el('circle', { r: 28, fill: 'none', stroke: '#f26e52', 'stroke-width': 4, display: 'none' }, g);
       el('circle', { r: 20, fill: '#094c7e', stroke: '#fff', 'stroke-width': 3 }, g); el('circle', { r: 16, fill: '#f26e52' }, g); g.insertAdjacentHTML('beforeend', GLYPH.bus('#fff')); focusRing(g, 20);
-      reg('hub', 'hub', hd, g, function () { return '<h3>LaCava Shuttle Hub</h3><p>Catch the B-Line, Harvard Shuttle and Waltham Falcon Flyer here. Show your Bentley ID when you board.</p><p><a href="transit.html">See shuttle routes</a></p>'; }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
-    }
+      reg(hd.id, 'hub', hd, g, function () { return '<h3>' + C.esc(nm) + '</h3><p>Catch the B-Line, Harvard Shuttle and Waltham Falcon Flyer here. Show your Bentley ID when you board.</p><p><a href="transit.html">See shuttle routes</a></p>'; }, function (p) { g.setAttribute('aria-pressed', String(p)); halo.setAttribute('display', p ? 'block' : 'none'); });
+    });
     var lg = document.createElement('div'); lg.className = 'map__legend'; lg.setAttribute('role', 'group'); lg.setAttribute('aria-label', 'Map key');
     var SWt = window.BT_SW || {}, LT = BT.lotTypes, rows = [];
     function row(sw, label) { rows.push('<li><span class="k">' + sw + '</span>' + label + '</li>'); }
@@ -268,7 +267,7 @@
     if (o.acc !== false) row(SWt.acc || '', 'Accessible parking');
     if (o.trails !== false) row('<svg width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="#0b7f74" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round"/></svg>', 'Bike trail');
     if (o.bike) { row(SWt.rack || '', 'Bike rack'); row(SWt.shower || '', 'Shower'); row(SWt.fixit || '', 'Fix-It station'); }
-    if (o.hub) row(SWt.hub || '', 'Shuttle hub');
+    if (o.hub) row(SWt.hub || '', 'Shuttle hub (all three lines)');
     lg.innerHTML = '<ul>' + rows.join('') + '</ul>'; host.appendChild(lg);
     Object.keys(items).forEach(function (k) { items[k].g.querySelectorAll('text').forEach(function (t) { t.setAttribute('aria-hidden', 'true'); }); });
     pz.hits();
@@ -291,6 +290,7 @@
     'Waverley Square': 'Continue to Harvard Square, Cambridge, for the MBTA Red Line to downtown Boston. Bring a CharlieCard or cash.',
     'Carter Street': 'Waltham Commuter Rail Station: MBTA Fitchburg Line to Boston’s North Station.',
     'LaCava': 'The LaCava Shuttle Hub. You can catch all three lines here.',
+    'Collins Hall': 'You can also catch all three lines here.',
     'Moody and High Streets': 'Moody Street is also where the Fitchburg Line stop is, about a mile from campus.'
   };
   var ACADN = { 'Solomon R. Baker Library': 1, 'Jennison Hall': 1, 'Smith Academic Technology Center': 1, 'Lindsay Hall': 1, 'Adamian Academic Center': 1, 'Lewis Hall': 1, 'Morison Hall': 1 };
