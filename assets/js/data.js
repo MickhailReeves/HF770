@@ -147,7 +147,7 @@ window.BT = (function () {
     { id: 'shuttle-track', cat: 'shuttles', q: 'How do I track a shuttle in real time?', a: 'Open the TrackMyShuttle Rider App (iPhone, iPad and Android) and enter Tracking ID: Bentley, or go to trackmyshuttle.com/bentley. Service alerts and feedback are in both.' },
     { id: 'shuttle-rules', cat: 'shuttles', q: 'What are the rules on board?', a: 'No standing, no smoking, and no alcohol, food or drink. Arrive at the stop at least 5 minutes before the time shown on TrackMyShuttle.' },
     { id: 'shuttle-weather', cat: 'shuttles', q: 'What happens in bad weather?', a: 'The Bentley community gets an email about schedule changes, and the changes are also posted on TrackMyShuttle.' },
-    { id: 'shuttle-access', cat: 'shuttles', q: 'Can I request an accessibility accommodation?', a: 'Yes. Email SM_Campusservices@bentley.edu. For other shuttle concerns, submit a ticket through the Shuttle Support form.' },
+    { id: 'shuttle-access', cat: 'shuttles', q: 'Can I request an accessibility accommodation?', a: 'Yes. Email SM_Campusservices@bentley.edu. For other shuttle concerns, submit a ticket through the Shuttle Support form.', link: { t: 'Shuttle Support form', href: 'https://bentley.service-now.com/bsc?id=sc_cat_item&sys_id=f5ad9b84ebcbd2108d1df905cad0cde9&sysparm_category=d86f81224fe423002445fdb28110c7dd&catalog_id=e0d08b13c3330100c8b837659bba8fb4' } },
     { id: 'transit-boston', cat: 'transit', q: 'How do I get to Boston or Cambridge without a car?', a: 'Take the Harvard Shuttle to Harvard Square, then the MBTA Red Line to downtown Boston. You can also take the commuter rail from Waltham to North Station, or bus 554 to Newton Corner and then the 504 Copley Express.' },
     { id: 'transit-rail', cat: 'transit', q: 'Where is the commuter rail stop?', a: 'The MBTA Fitchburg Line stop is about one mile from campus on Moody Street. The Waltham Falcon Flyer also stops at Carter Street, at the Waltham Commuter Rail Station. The line runs from Fitchburg to Boston’s North Station.' },
     { id: 'transit-bus', cat: 'transit', q: 'Which MBTA bus stops near campus?', a: 'Bus 554 stops on Beaver Street, between Forest Street and College Drive, and runs to Newton Corner. There you can connect to the MBTA 504 Copley Express to downtown Boston.' },
@@ -176,7 +176,7 @@ window.BT = (function () {
 
   var contacts = [
     { label: 'General questions and accessibility accommodations', value: 'SM_Campusservices@bentley.edu', href: 'mailto:SM_Campusservices@bentley.edu' },
-    { label: 'Shuttle concerns', value: 'Shuttle Support form', href: 'https://www.bentley.edu/offices/shuttle-parking-safety/shuttle-routes-and-schedules' },
+    { label: 'Shuttle concerns', value: 'Shuttle Support form', href: 'https://bentley.service-now.com/bsc?id=sc_cat_item&sys_id=f5ad9b84ebcbd2108d1df905cad0cde9&sysparm_category=d86f81224fe423002445fdb28110c7dd&catalog_id=e0d08b13c3330100c8b837659bba8fb4' },
     { label: 'Sustainability and commuting programs', value: 'ga_bentley_sustainability@bentley.edu', href: 'mailto:ga_bentley_sustainability@bentley.edu' },
     { label: 'Emergencies (Campus Police)', value: '781-891-3131 or 911', href: 'tel:7818913131' },
     { label: 'Main line', value: '781-891-2000', href: 'tel:7818912000' }

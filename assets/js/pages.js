@@ -212,7 +212,7 @@
       } else acc.innerHTML = list.map(item).join('');
     }
     function answer(f) {
-      if (!f.rich) return '<p>' + esc(f.a) + '</p>';
+      if (!f.rich) { var h = esc(f.a); if (f.link) h = h.replace(esc(f.link.t), '<a href="' + f.link.href + '" target="_blank" rel="noopener">' + esc(f.link.t) + '<span class="sr-only"> (opens in a new tab)</span></a>'); return '<p>' + h + '</p>'; }
       return '<div class="acc__rich">' + f.rich.map(function (g) { return '<div class="acc__g"><h4>' + esc(g.h) + '</h4><ul>' + g.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>' + (f.foot ? '<p class="acc__foot">' + esc(f.foot) + '</p>' : '');
     }
     function related(f) { var m = { shuttles: ['transit.html', 'See the shuttle map'], transit: ['transit.html', 'See shuttle and transit options'], driving: ['driving.html', 'See the parking map'], carpool: ['driving.html', 'See carpool spots on the map'], ev: ['driving.html', 'See EV chargers on the map'], biking: ['biking.html', 'See the bike map'], eco: ['index.html', 'Compare travel options'] }[f.cat]; return '<a class="link-arrow" href="' + m[0] + '">' + m[1] + ' ' + I.arrow + '</a>'; }
